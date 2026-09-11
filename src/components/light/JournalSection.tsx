@@ -1,0 +1,7 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
+import type { BlogPost } from '@/data/blogPosts';
+export default function JournalSection({ posts, full = false, preview = false }: { posts: BlogPost[]; full?: boolean; preview?: boolean }) {
+  return <section className="light-journal light-section"><div className="light-container"><div className="section-heading"><div><p className="light-eyebrow"><span /> THE LIGHT JOURNAL</p><h2>Good style.<br /><em>A little know-how.</em></h2></div><div className="section-heading-aside"><p>Notes on cuts, care and taking a moment for yourself.</p>{!full && <Link className="light-text-link dark-link" href="/blog">Read the journal <FiArrowUpRight /></Link>}</div></div><div className="journal-grid">{posts.map(post => <Link href={`/blog/${post.slug}${preview ? "?preview=1" : ""}`} className="journal-card" key={post.slug}><div className="journal-image"><Image src={post.image} alt={post.title} fill sizes="(max-width:760px) 100vw, 33vw" /></div><div className="journal-copy"><div className="journal-meta"><span>{post.category}</span><span>{post.readTime}</span></div><h3>{post.title}</h3><p>{post.excerpt}</p><span className="light-text-link dark-link">Read the story <FiArrowUpRight /></span></div></Link>)}</div>{posts.length === 0 && <p className="public-empty">New stories are on their way. Come back soon for notes from the chair.</p>}</div></section>;
+}

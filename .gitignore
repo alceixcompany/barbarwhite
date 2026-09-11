@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Next.js and build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables and credentials
+.env*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*serviceAccount*.json
+*service-account*.json
+
+# Logs and local Firebase state
+*.log
+.firebase/
+
+# Test and inspection output
+coverage/
+playwright-report/
+test-results/
+/artifacts/
+
+# Deployment metadata
+.vercel/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo

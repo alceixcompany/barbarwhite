@@ -1,0 +1,12 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { FiArrowUpRight, FiClock } from 'react-icons/fi';
+import type { BlogPost } from '@/data/blogPosts';
+export default function HomeBlog({ posts, preview = false }: { posts: BlogPost[]; preview?: boolean }) {
+  const [featured, ...stories] = [...posts].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 3);
+  const suffix = preview ? '?preview=1' : '';
+  return <section id="journal" className="home-journal light-section"><div className="light-container"><div className="section-heading"><div><p className="light-eyebrow"><span /> NEWS & NOTES FROM THE CHAIR</p><h2>A fresh perspective.<br /><em>Beyond the haircut.</em></h2></div><div className="section-heading-aside"><p>Style inspiration, everyday rituals and a little<br className="desktop-break" /> wisdom from the world of Light.</p><Link className="light-text-link dark-link" href={`/blog${suffix}`}>Explore the journal <FiArrowUpRight /></Link></div></div>
+    {featured ? <div className="home-journal-grid"><Link className="home-journal-feature" href={`/blog/${featured.slug}${suffix}`}><Image src={featured.image} alt={featured.title} fill sizes="(max-width: 760px) 100vw, 50vw" /><div className="home-journal-shade" /><span className="home-journal-label">THE FEATURED STORY</span><div className="home-journal-feature-copy"><div className="home-story-meta"><span>{featured.category}</span><span><FiClock />{featured.readTime}</span></div><h3>{featured.title}</h3><p>{featured.excerpt}</p><span className="light-text-link">Read the story <FiArrowUpRight /></span></div></Link><div className="home-journal-stories">{stories.map((post, index) => <Link key={post.slug} className="home-journal-story" href={`/blog/${post.slug}${suffix}`}><div className="home-story-image"><Image src={post.image} alt={post.title} fill sizes="(max-width: 760px) 38vw, 20vw" /></div><div className="home-story-copy"><div className="home-story-meta"><span>{post.category}</span><small>0{index + 2}</small></div><h3>{post.title}</h3><p>{post.excerpt}</p><span className="home-story-read">{post.readTime}<FiArrowUpRight /></span></div></Link>)}</div></div> : <p className="public-empty">New stories are on their way. Come back soon for notes from the chair.</p>}
+    <div className="home-journal-bottom"><span>GOOD STYLE STARTS WITH A LITTLE INSPIRATION.</span><Link href={`/blog${suffix}`}>All stories <FiArrowUpRight /></Link></div>
+  </div></section>;
+}
