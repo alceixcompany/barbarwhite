@@ -6,12 +6,16 @@ setLogLevel('silent');
 const env=await initializeTestEnvironment({projectId:'demo-light-barbershop',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync(path.join(root,'firestore.rules'),'utf8')}});
 try{
 await env.clearFirestore();
-const guest=env.unauthenticatedContext().firestore();const outsider=env.authenticatedContext('ordinary-user',{email:'visitor@example.com'}).firestore();const admin=env.authenticatedContext('QOCDmXRUx4a4Evern91AbaI5uKT2',{email:'admin@enesteknoloji.com'}).firestore();
+const guest=env.unauthenticatedContext().firestore();const outsider=env.authenticatedContext('ordinary-user',{email:'visitor@example.com'}).firestore();const admin=env.authenticatedContext('light_4129b167-7437-48d7-945e-35718b93651e',{email:'admin@lightbarbershop.com'}).firestore();
+const wrongUid=env.authenticatedContext('wrong-uid',{email:'admin@lightbarbershop.com'}).firestore();
+const wrongEmail=env.authenticatedContext('light_4129b167-7437-48d7-945e-35718b93651e',{email:'visitor@example.com'}).firestore();
+await assertFails(setDoc(doc(wrongUid,'admins','wrong-uid'),{email:'admin@lightbarbershop.com',isAdmin:true}));
+await assertFails(setDoc(doc(wrongEmail,'admins','light_4129b167-7437-48d7-945e-35718b93651e'),{email:'visitor@example.com',isAdmin:true}));
 await assertFails(setDoc(doc(outsider,'admins','ordinary-user'),{email:'visitor@example.com',isAdmin:true}));
-await assertSucceeds(setDoc(doc(admin,'admins','QOCDmXRUx4a4Evern91AbaI5uKT2'),{email:'admin@enesteknoloji.com',isAdmin:true}));
+await assertSucceeds(setDoc(doc(admin,'admins','light_4129b167-7437-48d7-945e-35718b93651e'),{email:'admin@lightbarbershop.com',isAdmin:true}));
 const starter=JSON.parse(fs.readFileSync(path.join(root,'src/data/starter-content.json'),'utf8'));
 const batch=writeBatch(admin);for(const [name,records] of Object.entries(starter))for(const {id,...record}of records)batch.set(doc(admin,name,id),record);await assertSucceeds(batch.commit());
-let checks=3;
+let checks=5;
 for(const name of ['haberler','gallery_items','gallery_categories']){
  const result=await assertSucceeds(getDocs(query(collection(guest,name),where('isActive','==',true))));assert.equal(result.size,starter[name].length);
  await assertFails(getDocs(collection(guest,name)));

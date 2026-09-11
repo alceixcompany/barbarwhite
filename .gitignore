@@ -15,6 +15,7 @@ next-env.d.ts
 !.env.*.example
 *.pem
 *.key
+.firebase-admin-credentials*.json
 *serviceAccount*.json
 *service-account*.json
 

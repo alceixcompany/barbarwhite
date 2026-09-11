@@ -65,7 +65,7 @@ try {
         throw error;
       });
       if (existing) throw new Error('This email already exists. Its password and permissions were not changed.');
-      credentials = { projectId, uid: `light_${randomUUID()}`, email, password: `Lb!${randomBytes(21).toString('base64url')}9a` };
+      credentials = { projectId, uid: `light_${randomUUID()}`, email, password: `LightBarbershop!${randomBytes(18).toString('base64url')}9a` };
       writeFileSync(credentialsPath, `${JSON.stringify(credentials, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
     }
     let user = await auth.getUser(credentials.uid).catch(error => {

@@ -19,8 +19,8 @@ service cloud.firestore {
     function isBootstrapAdmin(docId) {
       return signedIn()
         && request.auth.uid == docId
-        && request.auth.uid == 'QOCDmXRUx4a4Evern91AbaI5uKT2'
-        && request.auth.token.email == 'admin@enesteknoloji.com';
+        && request.auth.uid == 'light_4129b167-7437-48d7-945e-35718b93651e'
+        && request.auth.token.email == 'admin@lightbarbershop.com';
     }
 
     // Blog yazıları: yalnızca aktif içerikler herkese açıktır.
