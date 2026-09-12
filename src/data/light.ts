@@ -14,6 +14,17 @@ export const navigation = [
   { label: 'Journal', href: '/blog' },
   { label: 'Visit us', href: '/contact' },
 ];
+export const servicePrices = [
+  { title: 'Haircut & beard', price: 30 },
+  { title: 'Haircut', price: 20 },
+  { title: 'Beard', price: 15 },
+  { title: 'Shape up', price: 15 },
+  { title: 'Kids cuts', price: 20 },
+  { title: 'Hot towel', price: 7 },
+  { title: 'Wax', price: 7 },
+  { title: 'Hair wash', price: 7 },
+  { title: 'Face mask', price: 7 },
+];
 export const treatments = [
   { id: '01', title: 'The signature cut', category: 'HAIRCUTS & STYLING', image: '/light/haircut-craft.webp', description: 'From a timeless scissor cut to a clean, modern fade. A considered cut, shaped around you.', details: ['Classic haircuts', 'Skin fades & tapers', 'Scissor cuts & styling'] },
   { id: '02', title: 'The perfect finish', category: 'BEARD & GROOMING', image: '/light/style-portrait.webp', description: 'Clean lines. Balanced proportions. Thoughtful detailing that brings your whole look together.', details: ['Beard trims & shaping', 'Precision line-ups', 'Haircut & beard combinations'] },

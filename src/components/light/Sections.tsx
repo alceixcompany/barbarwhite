@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiCheck, FiMapPin, FiPhone, FiScissors, FiTarget, FiCoffee } from 'react-icons/fi';
-import { business, treatments } from '@/data/light';
+import { business, servicePrices, treatments } from '@/data/light';
 
 export function HomeHero() {
   return <section className="light-hero">
@@ -10,6 +10,7 @@ export function HomeHero() {
     <div className="light-container hero-content"><p className="light-eyebrow"><span /> THE ART OF BARBERING · EST. 2005</p>
       <h1>A cut above.<br />A style that’s<br /><em>yours.</em></h1>
       <p className="hero-description">Classic craftsmanship. Modern confidence.<br />Your neighborhood barbershop in Centereach, NY.</p>
+      <p className="hero-walk-ins"><FiCheck aria-hidden="true" /> WALK-ins welcome</p>
       <div className="hero-actions"><a className="light-button" href={business.phoneHref}>Book your visit <FiArrowUpRight /></a><Link className="light-button light-button-outline" href="/services">Explore our services <FiArrowRight /></Link></div>
     </div>
     <div className="hero-side-note">PRECISION. TRADITION. CHARACTER.</div>
@@ -41,8 +42,11 @@ export function Story({ full = false }: { full?: boolean }) {
 
 export function ServiceSection({ full = false }: { full?: boolean }) {
   return <section id="services" className="light-services light-section"><div className="light-container"><div className="section-heading"><div><p className="light-eyebrow"><span /> THE SERVICE MENU</p><h2>Good grooming.<br /><em>No compromises.</em></h2></div><div className="section-heading-aside"><p>Your style, in good hands. Thoughtful barbering<br className="desktop-break" /> from the first consultation to the final detail.</p>{!full && <Link href="/services" className="light-text-link">Discover our services <FiArrowUpRight /></Link>}</div></div>
+    <dl className="service-prices" aria-label="Service prices in US dollars">
+      {servicePrices.map(service => <div className="service-price" key={service.title}><dt>{service.title}</dt><dd>${service.price}</dd></div>)}
+    </dl>
     <div className="treatment-grid">{treatments.map(item => <article key={item.id} className="treatment-card"><div className="treatment-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 760px) 100vw, 33vw" /><span>{item.id}</span><div className="treatment-image-shade" /><p>{item.category}</p></div><div className="treatment-copy"><h3>{item.title}</h3><p>{item.description}</p>{full && <ul>{item.details.map(detail => <li key={detail}><FiCheck /> {detail}</li>)}</ul>}<a href={business.phoneHref} className="light-text-link">Book this service <FiArrowUpRight /></a></div></article>)}</div>
-    <div className="service-footnote"><span>Not sure what suits you? We’ll figure it out together.</span><a href={business.phoneHref}>Call for pricing & availability <FiArrowUpRight /></a></div>
+    <div className="service-footnote"><span>Not sure what suits you? We’ll figure it out together.</span><a href={business.phoneHref}>Call for availability <FiArrowUpRight /></a></div>
   </div></section>;
 }
 
