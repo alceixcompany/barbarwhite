@@ -23,6 +23,26 @@ service cloud.firestore {
         && request.auth.token.email == 'admin@lightbarbershop.com';
     }
 
+    // Optimized photos have immutable IDs and are saved with their content in one batch.
+    match /media/{docId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && docId.matches('[a-f0-9-]{36}')
+        && request.resource.data.keys().hasOnly(['data', 'contentType', 'width', 'height', 'createdAt'])
+        && request.resource.data.data is bytes
+        && request.resource.data.data.size() > 0
+        && request.resource.data.data.size() <= 700 * 1024
+        && request.resource.data.contentType in ['image/webp', 'image/jpeg']
+        && request.resource.data.width is int
+        && request.resource.data.width > 0 && request.resource.data.width <= 2400
+        && request.resource.data.height is int
+        && request.resource.data.height > 0 && request.resource.data.height <= 2400
+        && validText(request.resource.data.createdAt, 30);
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
     // Blog yazıları: yalnızca aktif içerikler herkese açıktır.
     match /haberler/{docId} {
       allow read: if isAdmin() || resource.data.isActive == true;

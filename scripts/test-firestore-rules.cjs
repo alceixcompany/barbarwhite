@@ -1,6 +1,6 @@
 const fs=require('fs');const path=require('node:path');const root=path.resolve(__dirname,'..');const assert=require('node:assert/strict');
 const { initializeTestEnvironment, assertSucceeds, assertFails }=require('@firebase/rules-unit-testing');
-const {doc,getDoc,setDoc,updateDoc,deleteDoc,getDocs,collection,query,where,writeBatch,setLogLevel}=require('firebase/firestore');
+const {Bytes,doc,getDoc,setDoc,updateDoc,deleteDoc,getDocs,collection,query,where,writeBatch,setLogLevel}=require('firebase/firestore');
 setLogLevel('silent');
 (async()=>{
 const env=await initializeTestEnvironment({projectId:'demo-light-barbershop',firestore:{host:'127.0.0.1',port:8085,rules:fs.readFileSync(path.join(root,'firestore.rules'),'utf8')}});
@@ -34,6 +34,35 @@ await assertSucceeds(setDoc(doc(guest,'contact_messages','test-message'),message
 await assertFails(setDoc(doc(guest,'contact_messages','forged-message'),{...message,isRead:true,status:'read'}));
 await assertFails(getDoc(doc(guest,'contact_messages','test-message')));
 await assertSucceeds(getDoc(doc(admin,'contact_messages','test-message')));checks+=4;
-console.log('PASS:',checks,'Firestore rule and content lifecycle checks. Bootstrap restrictions, public filters, draft privacy, admin CRUD, visitor messages verified.');
+const mediaId='11111111-1111-4111-8111-111111111111';
+const media={data:Bytes.fromUint8Array(new Uint8Array([82,73,70,70,0,0,0,0,87,69,66,80])),contentType:'image/webp',width:1200,height:800,createdAt:new Date().toISOString()};
+await assertFails(setDoc(doc(guest,'media',mediaId),media));
+await assertFails(setDoc(doc(outsider,'media',mediaId),media));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,contentType:'image/svg+xml'}));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,data:'not bytes'}));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,data:Bytes.fromUint8Array(new Uint8Array(700*1024+1))}));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,data:Bytes.fromUint8Array(new Uint8Array())}));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,width:2401}));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,height:-1}));
+await assertFails(setDoc(doc(admin,'media','bad-id'),media));
+await assertFails(setDoc(doc(admin,'media',mediaId),{...media,extra:true}));
+const photoBatch=writeBatch(admin);
+photoBatch.set(doc(admin,'media',mediaId),media);
+photoBatch.set(doc(admin,'gallery_items','photo-test'),{title:'Photo test',imageUrl:`/api/media/${mediaId}`,isActive:true});
+await assertSucceeds(photoBatch.commit());
+await assertSucceeds(getDoc(doc(guest,'media',mediaId)));
+await assertFails(getDocs(collection(guest,'media')));
+await assertSucceeds(getDocs(collection(admin,'media')));
+await assertFails(updateDoc(doc(admin,'media',mediaId),{width:500}));
+await assertFails(deleteDoc(doc(outsider,'media',mediaId)));
+const rejectedId='22222222-2222-4222-8222-222222222222';
+const rejectedBatch=writeBatch(admin);
+rejectedBatch.set(doc(admin,'media',rejectedId),{...media,contentType:'text/html'});
+rejectedBatch.set(doc(admin,'gallery_items','rejected-photo'),{isActive:true});
+await assertFails(rejectedBatch.commit());
+assert.equal((await getDoc(doc(admin,'gallery_items','rejected-photo'))).exists(),false);
+assert.equal((await getDoc(doc(admin,'media',rejectedId))).exists(),false);
+await assertSucceeds(deleteDoc(doc(admin,'media',mediaId)));checks+=20;
+console.log('PASS:',checks,'Firestore rule and content lifecycle checks. Bootstrap restrictions, public filters, draft privacy, admin CRUD, visitor messages, image limits, immutable media, and atomic photo saves verified.');
 }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exit(1)});

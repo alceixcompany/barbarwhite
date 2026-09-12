@@ -29,9 +29,9 @@ firebase deploy --only firestore:rules,firestore:indexes --project whitebarbar-3
 firebase deploy --only storage --project whitebarbar-3b688
 ```
 
-`firestore.rules` restricts bootstrap access to the Light Barbershop administrator UID and email above. `storage.rules` permits public reads of editorial images and image uploads/deletion by administrators only; JPEG, PNG, WebP and AVIF uploads are limited to 8 MB. Storage must be initialized. The first deployment of Storage rules that consult Firestore may ask to enable the necessary cross-service permissions. See [Firebase Storage rule conditions](https://firebase.google.com/docs/storage/security/rules-conditions).
+`firestore.rules` restricts bootstrap access to the Light Barbershop administrator UID and email above. `storage.rules` permits public reads of editorial images and image uploads/deletion by administrators only; JPEG, PNG, WebP and AVIF uploads are limited to 8 MB. Storage must be initialized to use this optional legacy upload path. The first deployment of Storage rules that consult Firestore may ask to enable the necessary cross-service permissions. See [Firebase Storage rule conditions](https://firebase.google.com/docs/storage/security/rules-conditions).
 
-The prepared starter images are local `/light/` assets, so importing and using them does not require a Storage upload. File uploads from the editor require the Storage service and rules above.
+The prepared starter images are local `/light/` assets. The gallery and journal editors now use the device photo flow below; Firebase Storage is not required.
 
 ## Import the prepared content
 
@@ -62,7 +62,7 @@ The generated credentials are saved in `.firebase-admin-credentials.local.json`,
 - Reads use `isActive == true` queries, compatible with the supplied rules, and do not require composite indexes.
 - Hidden/deleted records are not replaced with hardcoded preview content. An empty collection remains empty.
 - Blog text is rendered as text and paragraphs; arbitrary HTML is not executed.
-- The admin editor supports draft/published status, ordering, categories, illustration labels, local image selection, HTTPS image URLs and Storage uploads.
+- The admin editor supports draft/published status, ordering, categories, illustration labels and device photo selection with previews. Existing HTTPS images remain compatible; there is no image URL input.
 - Admin collections update live. Public pages read uncached Firestore data on the next request.
 - Article slugs remain fixed after creation so published links do not break.
 - Inbox controls change read/archive states. Reply links open the user's email app; they do not claim to send mail.
@@ -90,3 +90,19 @@ While running `npm run dev`, open `http://localhost:3000/?preview=1` to review t
 The login email is `admin@lightbarbershop.com`. The local `ADMIN_PASSWORD` in ignored `.env.local` matches the Firebase Authentication password. `.firebase-admin-credentials.local.json` holds the same local credential for provisioning. Both files are owner-readable only and must remain outside Git. Never expose `ADMIN_PASSWORD` through a `NEXT_PUBLIC_` variable or hardcode it in the login page.
 
 The login form authenticates against Firebase; changing `.env.local` alone does not reset the live password. The branded account has an existing administrator record, and both bootstrap variables and Firestore rules use its UID and email.
+
+## Device photo uploads (2026-09-12)
+
+The gallery and journal share a file picker. Choose a photo from a computer or phone, or drop one onto the desktop picker. The preview appears before saving. Supported inputs: JPEG, PNG, WebP, AVIF and HEIC/HEIF, up to 20 MB. HEIC conversion is loaded only when the browser cannot open the photo natively. Unreadable HEIC variants produce a retry message; native device photo-library pickers may also supply JPEG automatically.
+
+The browser preserves aspect ratio, limits the longest edge to 2400 px, and compresses to WebP (JPEG fallback), capped at 700 KiB. Canvas re-encoding excludes source EXIF/GPS metadata. Original full-resolution files are not retained. Prepared stock images remain available under a collapsed section. Selecting a personal photo clears the illustrative flag; selecting a stock asset sets it.
+
+This project's billing is disabled and its configured Storage bucket does not exist. To avoid requiring a new service or billing setup, optimized images are stored as Firestore Bytes in separate `media/{uuid}` documents. This is intended for this small site's photos, not an original-photo archive or a large media library. Each document stays below Firestore's [1 MiB document limit](https://firebase.google.com/docs/firestore/quotas); normal content queries only retrieve image paths. Image bytes are excluded from indexing. Firestore storage/read quotas still apply.
+
+Photos and their content record are saved atomically, including the unique-slug transaction for new journal posts. Cancelling, changing the selection before saving, and failed content writes leave no uploaded media. Previously saved photos are retained when replacing/deleting content, so an existing shared image URL cannot be accidentally broken. Unreferenced historical images may be removed separately by an administrator if storage reclamation becomes necessary.
+
+`GET /api/media/{uuid}` serves validated WebP/JPEG bytes with browser/CDN caching. UUIDs are immutable; replacements get new URLs. Direct photo reads are public, just like the previous Storage policy; draft article text stays private. Only administrators may create/delete media, listing requires an administrator, and overwriting a media document is denied. No server filesystem writes, service-account keys or extra environment variables are needed.
+
+Deploy `firestore.rules` and `firestore.indexes.json` when installing this version elsewhere. Both were applied to `whitebarbar-3b688` on 2026-09-12, after confirming the existing remote rules matched the repository baseline. The isolated rules suite now covers 45 checks, including photo size/type restrictions, immutable media and atomic save rollback.
+
+Production-build browser validation passed in desktop Chrome and an iPhone-sized Chrome context: real administrator login, gallery WebP and journal HEIC uploads, invalid/corrupt-file rejection, previews, atomic draft saves, direct media responses, Next image optimization, reopening saved photos, cancellation preserving the prior photo, and no horizontal overflow or browser exceptions. Temporary drafts and their media were deleted after testing. This checks mobile layout and HEIC decoding, not a physical iOS device. TypeScript, ESLint and the production build also passed.

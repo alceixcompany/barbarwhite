@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { MEDIA_PATH } from '@/lib/imageUpload';
 import { unstable_rethrow } from 'next/navigation';
 import type { BlogPost } from '@/data/blogPosts';
 export type GalleryContent = { id: string; src: string; title: string; tag: string; description: string; order: number; featured: boolean; illustrative: boolean };
@@ -42,5 +43,5 @@ export async function getPublishedGallery(): Promise<GalleryContent[]> {
   return items.filter(item => activeCategories.has(String(item.categoryId))).map(item => ({ id: item.id, src: safeImage(String(item.imageUrl || '')), title: String(item.title || ''), tag: activeCategories.get(String(item.categoryId)) || '', description: String(item.description || ''), order: Number(item.order || 0), featured: item.isFeatured === true, illustrative: item.illustrative === true })).sort((a, b) => a.order - b.order);
 }
 export function safeImage(src: string) {
-  return src.startsWith('/light/') || /^https:\/\//i.test(src) ? src : '/light/barbershop-hero.webp';
+  return MEDIA_PATH.test(src) || src.startsWith('/light/') || /^https:\/\//i.test(src) ? src : '/light/barbershop-hero.webp';
 }

@@ -1,4 +1,6 @@
 {
   "indexes": [],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "media", "fieldPath": "data", "indexes": [] }
+  ]
 }

@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { collection, deleteDoc, doc, runTransaction, setDoc, updateDoc } from 'firebase/firestore';
+import { Bytes, collection, deleteDoc, doc, runTransaction, updateDoc, writeBatch } from 'firebase/firestore';
 import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiArrowUpRight, FiX, FiCheck, FiRefreshCw } from 'react-icons/fi';
 import { db } from '@/lib/firebase';
 import ImagePicker from './ImagePicker';
+import { MEDIA_PATH, type PreparedImage } from '@/lib/imageUpload';
 import { type ContentRecord, messageFor, useCollection } from './useCollection';
 type Kind = 'haberler' | 'gallery_items' | 'gallery_categories';
 const labels = { haberler: { title: 'Blog & haberler', subtitle: 'Stil önerileri, bakım notları ve Light’ın hikâyesi.', singular: 'Yazı', create: 'Yeni yazı' }, gallery_items: { title: 'Galeri', subtitle: 'Light’ın stilini yansıtan kareleri düzenleyin.', singular: 'Görsel', create: 'Yeni görsel' }, gallery_categories: { title: 'Galeri kategorileri', subtitle: 'Lookbook filtrelerini ve görünürlüklerini yönetin.', singular: 'Kategori', create: 'Yeni kategori' } };
@@ -35,14 +36,19 @@ function Modal({ title, children, onClose, busy = false }: { title: string; chil
 }
 function Editor({ kind, record, onClose, onSaved }: { kind: Kind; record: ContentRecord | null; onClose: () => void; onSaved: () => void }) {
   const { items: categories } = useCollection('gallery_categories');
-  const [form, setForm] = useState({ title: String(record?.title || record?.name || ''), slug: String(record?.slug || ''), description: String(record?.excerpt || record?.description || ''), content: String(record?.content || ''), imageUrl: String(record?.imageUrl || '/light/haircut-craft.webp'), category: String(record?.category || 'Style notes'), categoryId: String(record?.categoryId || ''), isActive: Boolean(record?.isActive), featured: Boolean(record?.featured || record?.isFeatured), illustrative: record ? Boolean(record.illustrative) : true, order: Number(record?.order || 1), publishedDate: String(record?.publishedDate || new Date().toISOString().slice(0, 10)) });
+  const [form, setForm] = useState({ title: String(record?.title || record?.name || ''), slug: String(record?.slug || ''), description: String(record?.excerpt || record?.description || ''), content: String(record?.content || ''), imageUrl: String(record?.imageUrl || ''), category: String(record?.category || 'Style notes'), categoryId: String(record?.categoryId || ''), isActive: Boolean(record?.isActive), featured: Boolean(record?.featured || record?.isFeatured), illustrative: Boolean(record?.illustrative), order: Number(record?.order || 1), publishedDate: String(record?.publishedDate || new Date().toISOString().slice(0, 10)) });
   const [busy, setBusy] = useState(false); const [uploading, setUploading] = useState(false); const [error, setError] = useState('');
+  const [selectedImage, setSelectedImage] = useState<PreparedImage | null>(null);
+  const saving = useRef(false);
   function field<K extends keyof typeof form>(name: K, value: typeof form[K]) { setForm(current => ({ ...current, [name]: value })); }
   async function submit(e: FormEvent) {
-    e.preventDefault(); setError('');
-    if (kind !== 'gallery_categories' && !/^\/light\/[^\s]+$|^https:\/\/[^\s]+$/i.test(form.imageUrl)) { setError('Geçerli bir HTTPS görsel adresi veya /light/ dosyası seçin.'); return; }
+    e.preventDefault();
+    if (saving.current || uploading) return;
+    setError('');
+    if (kind !== 'gallery_categories' && !(/^\/light\/[^\s]+$|^https:\/\/[^\s]+$/i.test(form.imageUrl) || MEDIA_PATH.test(form.imageUrl))) { setError('Lütfen bir fotoğraf seçin.'); return; }
     if (kind === 'gallery_items' && !categories.some(category => category.id === form.categoryId)) { setError('Önce bir galeri kategorisi seçin veya kategori oluşturun.'); return; }
     if (!Number.isFinite(form.order) || form.order < 0) { setError('Sıra numarası sıfır veya pozitif olmalı.'); return; }
+    saving.current = true;
     setBusy(true);
     const now = new Date().toISOString();
     try {
@@ -50,14 +56,27 @@ function Editor({ kind, record, onClose, onSaved }: { kind: Kind; record: Conten
       if (kind === 'haberler') data = { ...data, slug: record ? record.slug : slugify(form.slug || form.title), excerpt: form.description.trim(), content: form.content.trim(), imageUrl: form.imageUrl, category: form.category.trim(), author: 'Light Barbershop', publishedDate: form.publishedDate, readTime: `${Math.max(1, Math.ceil(form.content.split(/\s+/).length / 200))} min read`, featured: form.featured, illustrative: form.illustrative, tags: [] };
       if (kind === 'gallery_items') data = { ...data, imageUrl: form.imageUrl, thumbnailUrl: form.imageUrl, categoryId: form.categoryId, categoryName: String(categories.find(category => category.id === form.categoryId)?.name || ''), isFeatured: form.featured, illustrative: form.illustrative, tags: [] };
       if (kind === 'gallery_categories') { data = { ...data, name: form.title.trim(), color: '#c6a46b', icon: 'scissors' }; delete data.title; }
-      if (record) await updateDoc(doc(db, kind, record.id), data);
-      else if (kind === 'haberler') {
+      // Save the photo and content atomically: cancelling or a failed save leaves no orphan upload.
+      const media = selectedImage ? {
+        data: Bytes.fromUint8Array(new Uint8Array(await selectedImage.blob.arrayBuffer())),
+        contentType: selectedImage.blob.type,
+        width: selectedImage.width,
+        height: selectedImage.height,
+        createdAt: now,
+      } : null;
+      if (!record && kind === 'haberler') {
         if (!data.slug) throw new Error('Geçerli bir bağlantı adı girin.');
         const location = doc(db, kind, String(data.slug));
-        await runTransaction(db, async transaction => { const existing = await transaction.get(location); if (existing.exists()) throw new Error('Bu bağlantı adı zaten kullanılıyor. Farklı bir ad seçin.'); transaction.set(location, data); });
-      } else await setDoc(doc(collection(db, kind)), data);
+        await runTransaction(db, async transaction => { const existing = await transaction.get(location); if (existing.exists()) throw new Error('Bu bağlantı adı zaten kullanılıyor. Farklı bir ad seçin.'); transaction.set(location, data); if (selectedImage && media) transaction.set(doc(db, 'media', selectedImage.id), media); });
+      } else {
+        const batch = writeBatch(db);
+        if (record) batch.update(doc(db, kind, record.id), data);
+        else batch.set(doc(collection(db, kind)), data);
+        if (selectedImage && media) batch.set(doc(db, 'media', selectedImage.id), media);
+        await batch.commit();
+      }
       onSaved();
-    } catch (e) { setError(messageFor(e)); } finally { setBusy(false); }
+    } catch (e) { setError(messageFor(e)); } finally { saving.current = false; setBusy(false); }
   }
-  return <Modal title={`${record ? 'Düzenle' : 'Yeni'} · ${labels[kind].singular}`} onClose={onClose} busy={busy || uploading}><form className="admin-editor" onSubmit={submit}><label>{kind === 'gallery_categories' ? 'Kategori adı' : 'Başlık'}<input required maxLength={180} value={form.title} onChange={e => field('title', e.target.value)} /></label>{kind === 'haberler' && <div className="admin-field-grid"><label>Bağlantı adı<input value={form.slug} disabled={!!record} onChange={e => field('slug', slugify(e.target.value))} placeholder={slugify(form.title) || 'yazi-basligi'} /><small>{record ? 'Mevcut yazının bağlantısı korunur.' : 'Boş bırakırsanız başlıktan oluşturulur.'}</small></label><label>Kategori<input required value={form.category} maxLength={80} onChange={e => field('category', e.target.value)} /></label></div>}<label>{kind === 'haberler' ? 'Kısa açıklama' : 'Açıklama'}<textarea required rows={3} maxLength={600} value={form.description} onChange={e => field('description', e.target.value)} /></label>{kind === 'haberler' && <label>Yazı içeriği<textarea required rows={14} maxLength={40000} value={form.content} onChange={e => field('content', e.target.value)} /><small>Paragraflar arasında boş satır bırakın. Kısa, noktasız satırlar ara başlık olarak görünür.</small></label>}{kind === 'gallery_items' && <label>Galeri kategorisi<select required value={form.categoryId} onChange={e => field('categoryId', e.target.value)}><option value="">Kategori seçin</option>{categories.map(category => <option value={category.id} key={category.id}>{String(category.name)}{!category.isActive ? ' (taslak — sitede görünmez)' : ''}</option>)}</select></label>}{kind !== 'gallery_categories' && <ImagePicker value={form.imageUrl} onChange={value => field('imageUrl', value)} onBusy={setUploading} />}<div className="admin-field-grid"><label>Sıra numarası<input type="number" min="0" max="9999" required value={form.order} onChange={e => field('order', Number(e.target.value))} /></label>{kind === 'haberler' && <label>Yayın tarihi<input type="date" required value={form.publishedDate} onChange={e => field('publishedDate', e.target.value)} /></label>}</div><div className="admin-checkboxes"><label><input type="checkbox" checked={form.isActive} onChange={e => field('isActive', e.target.checked)} /> Sitede yayınla</label>{kind !== 'gallery_categories' && <><label><input type="checkbox" checked={form.featured} onChange={e => field('featured', e.target.checked)} /> Ana sayfada öne çıkar</label><label><input type="checkbox" checked={form.illustrative} onChange={e => field('illustrative', e.target.checked)} /> Görsel temsilî / yapay zekâ ile üretildi</label></>}</div>{error && <p className="admin-error" role="alert">{error}</p>}<div className="admin-form-actions"><button type="button" className="admin-button secondary" onClick={onClose} disabled={busy || uploading}>Vazgeç</button><button type="submit" className="admin-button" disabled={busy || uploading}>{busy ? 'Kaydediliyor…' : form.isActive ? 'Kaydet & yayınla' : 'Taslağı kaydet'}<FiCheck /></button></div></form></Modal>;
+  return <Modal title={`${record ? 'Düzenle' : 'Yeni'} · ${labels[kind].singular}`} onClose={onClose} busy={busy || uploading}><form className="admin-editor" onSubmit={submit}><label>{kind === 'gallery_categories' ? 'Kategori adı' : 'Başlık'}<input required maxLength={180} value={form.title} onChange={e => field('title', e.target.value)} /></label>{kind === 'haberler' && <div className="admin-field-grid"><label>Bağlantı adı<input value={form.slug} disabled={!!record} onChange={e => field('slug', slugify(e.target.value))} placeholder={slugify(form.title) || 'yazi-basligi'} /><small>{record ? 'Mevcut yazının bağlantısı korunur.' : 'Boş bırakırsanız başlıktan oluşturulur.'}</small></label><label>Kategori<input required value={form.category} maxLength={80} onChange={e => field('category', e.target.value)} /></label></div>}<label>{kind === 'haberler' ? 'Kısa açıklama' : 'Açıklama'}<textarea required rows={3} maxLength={600} value={form.description} onChange={e => field('description', e.target.value)} /></label>{kind === 'haberler' && <label>Yazı içeriği<textarea required rows={14} maxLength={40000} value={form.content} onChange={e => field('content', e.target.value)} /><small>Paragraflar arasında boş satır bırakın. Kısa, noktasız satırlar ara başlık olarak görünür.</small></label>}{kind === 'gallery_items' && <label>Galeri kategorisi<select required value={form.categoryId} onChange={e => field('categoryId', e.target.value)}><option value="">Kategori seçin</option>{categories.map(category => <option value={category.id} key={category.id}>{String(category.name)}{!category.isActive ? ' (taslak — sitede görünmez)' : ''}</option>)}</select></label>}{kind !== 'gallery_categories' && <ImagePicker value={form.imageUrl} selected={selectedImage} onSelect={(image, value) => { setSelectedImage(image); setForm(current => ({ ...current, imageUrl: value, illustrative: !image })); }} onBusy={setUploading} disabled={busy} label={kind === 'gallery_items' ? 'Galeri fotoğrafı' : 'Kapak fotoğrafı'} />}<div className="admin-field-grid"><label>Sıra numarası<input type="number" min="0" max="9999" required value={form.order} onChange={e => field('order', Number(e.target.value))} /></label>{kind === 'haberler' && <label>Yayın tarihi<input type="date" required value={form.publishedDate} onChange={e => field('publishedDate', e.target.value)} /></label>}</div><div className="admin-checkboxes"><label><input type="checkbox" checked={form.isActive} onChange={e => field('isActive', e.target.checked)} /> Sitede yayınla</label>{kind !== 'gallery_categories' && <><label><input type="checkbox" checked={form.featured} onChange={e => field('featured', e.target.checked)} /> Ana sayfada öne çıkar</label><label><input type="checkbox" checked={form.illustrative} onChange={e => field('illustrative', e.target.checked)} /> Görsel temsilî / yapay zekâ ile üretildi</label></>}</div>{error && <p className="admin-error" role="alert">{error}</p>}<div className="admin-form-actions"><button type="button" className="admin-button secondary" onClick={onClose} disabled={busy || uploading}>Vazgeç</button><button type="submit" className="admin-button" disabled={busy || uploading}>{busy ? selectedImage ? 'Fotoğraf yükleniyor ve kaydediliyor…' : 'Kaydediliyor…' : form.isActive ? 'Kaydet & yayınla' : 'Taslağı kaydet'}<FiCheck /></button></div></form></Modal>;
 }
