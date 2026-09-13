@@ -4,11 +4,12 @@ import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiCheck, FiMapPin, FiPhone, 
 import { business, servicePrices, treatments } from '@/data/light';
 
 export function HomeHero() {
-  return <section className="light-hero">
+  return <section className="light-hero light-hero-with-price">
     <Image src="/light/barbershop-hero.webp" alt="Classic leather barber chair surrounded by warm brass mirrors and dark wood" fill priority sizes="100vw" className="hero-photo" />
     <div className="hero-shade" />
     <div className="light-container hero-content"><p className="light-eyebrow"><span /> THE ART OF BARBERING · EST. 2005</p>
       <h1>A cut above.<br />A style that’s<br /><em>yours.</em></h1>
+      <p className="hero-price">$25 HAIRCUTS</p>
       <p className="hero-description">Classic craftsmanship. Modern confidence.<br />Your neighborhood barbershop in Centereach, NY.</p>
       <p className="hero-walk-ins"><FiCheck aria-hidden="true" /> WALK-ins welcome</p>
       <div className="hero-actions"><a className="light-button" href={business.phoneHref}>Book your visit <FiArrowUpRight /></a><Link className="light-button light-button-outline" href="/services">Explore our services <FiArrowRight /></Link></div>
@@ -32,7 +33,7 @@ export function ValuesStrip() {
 
 export function Story({ full = false }: { full?: boolean }) {
   return <section id="our-story" className="light-story light-section"><div className="light-container story-grid">
-    <div className="story-visual"><div className="story-image"><Image src="/light/haircut-craft.webp" alt="A barber carefully shaping a scissor cut" fill sizes="(max-width: 760px) 100vw, 45vw" /></div><div className="story-stamp"><FiScissors /><span>THE LIGHT STANDARD</span><strong>Since 2005</strong><span>A TRADITION OF CRAFT</span></div><span className="image-index">01 / A CRAFT WORTH CARING ABOUT</span></div>
+    <div className="story-visual"><div className="story-image"><Image src={full ? '/light/haircut-craft.webp' : '/light/our-story-haircut.png'} alt={full ? 'A barber carefully shaping a scissor cut' : 'Textured haircut with a clean fade and neatly trimmed beard'} fill sizes="(max-width: 760px) 100vw, 45vw" /></div><div className="story-stamp"><FiScissors /><span>THE LIGHT STANDARD</span><strong>Since 2005</strong><span>A TRADITION OF CRAFT</span></div><span className="image-index">01 / A CRAFT WORTH CARING ABOUT</span></div>
     <div className="story-copy"><p className="light-eyebrow"><span /> OUR STORY</p><h2>Old-school soul.<br /><em>New-school style.</em></h2><p className="story-lead">A great haircut is personal.<br />So is the way we do things.</p><p>At Light, we believe the best barbershop experience starts with listening. How you wear your hair. How you spend your days. What makes you feel like yourself.</p><p>We bring together traditional barbering and a fresh eye for modern style. Clean cuts, considered details, and a welcoming place to take a little time out.</p>
       <div className="story-signature"><span>Look sharp. Feel yourself.</span><FiScissors /></div>
       {full ? <p>Find us on Middle Country Road in Centereach. Whether you have a look in mind or want a fresh perspective, pull up a chair. Let’s find your next signature.</p> : <Link href="/about" className="light-text-link dark-link">Get to know Light <FiArrowUpRight /></Link>}
