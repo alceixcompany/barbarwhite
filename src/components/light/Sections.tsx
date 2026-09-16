@@ -9,7 +9,7 @@ export function HomeHero() {
     <div className="hero-shade" />
     <div className="light-container hero-content"><p className="light-eyebrow"><span /> THE ART OF BARBERING · EST. 2005</p>
       <h1>A cut above.<br />A style that’s<br /><em>yours.</em></h1>
-      <p className="hero-price">$25 HAIRCUTS</p>
+      <p className="hero-price">$20 HAIRCUTS</p>
       <p className="hero-description">Classic craftsmanship. Modern confidence.<br />Your neighborhood barbershop in Centereach, NY.</p>
       <p className="hero-walk-ins"><FiCheck aria-hidden="true" /> WALK-ins welcome</p>
       <div className="hero-actions"><a className="light-button" href={business.phoneHref}>Book your visit <FiArrowUpRight /></a><Link className="light-button light-button-outline" href="/services">Explore our services <FiArrowRight /></Link></div>
@@ -58,7 +58,7 @@ export function Experience() {
 export function Visit({ map = false }: { map?: boolean }) {
   return <section id="visit" className="light-visit light-section"><div className="light-container"><div className="visit-grid"><div><p className="light-eyebrow"><span /> YOUR NEXT GREAT HAIRCUT</p><h2>Find your chair.<br /><em>Find your Light.</em></h2><p className="visit-description">Right here in Centereach.<br />Come for the cut. Stay for the experience.</p><a href={business.phoneHref} className="light-button">Call to book a visit <FiArrowUpRight /></a></div>
     <div className="visit-details"><a href={business.maps} target="_blank" rel="noopener noreferrer" className="visit-row"><FiMapPin /><div><span>COME FIND US</span><h3>{business.address}<br />{business.locality}</h3><p>Get directions <FiArrowUpRight /></p></div></a><a href={business.phoneHref} className="visit-row"><FiPhone /><div><span>LET’S TALK</span><h3>{business.phone}</h3><p>Call for appointments, current hours & pricing <FiArrowUpRight /></p></div></a></div>
-    </div>{map && <div className="visit-map"><iframe title="Find Light Barbershop at 2433 Middle Country Road, Centereach, NY" src="https://www.google.com/maps?q=2433+Middle+Country+Road+Centereach+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a href={business.maps} className="light-button" target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>}
+  </div>{map && <div className="visit-map"><iframe title="Find Light Barbershop at 2433 Middle Country Road, Centereach, NY" src="https://www.google.com/maps?q=2433+Middle+Country+Road+Centereach+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a href={business.maps} className="light-button" target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>}
   </div></section>;
 }
 
