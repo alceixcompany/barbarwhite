@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { LxHero, LxMarquee, LxAbout, LxServices, LxSectionHead, LxTrust, LxVisit, LxFinal } from '@/components/light/HomeV2';
+import { LxHero, LxStrip, LxAbout, LxServices, LxSectionHead, LxTrust, LxVisit, LxFinal } from '@/components/light/HomeV2';
 import HomeGallery from '@/components/HomeGallery';
 import HomeBlog from '@/components/HomeBlog';
 import PreviewNotice from '@/components/light/PreviewNotice';
@@ -18,11 +18,11 @@ export default async function Home({ searchParams }: { searchParams: PreviewSear
     <main id="main" className="lx-home">
       <LxHero />
       {preview && <PreviewNotice />}
-      <LxMarquee />
+      <LxStrip />
       <LxAbout />
       <LxServices />
       <div className="lx-slot lx-slot-dark">
-        <LxSectionHead index="03" label="The lookbook" />
+        <LxSectionHead index="03" label="The work" light />
         <HomeGallery items={gallery} preview={preview} />
       </div>
       <LxTrust />
