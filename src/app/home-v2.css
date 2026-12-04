@@ -78,7 +78,7 @@
 .lx-card-img{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--lx-warm)}
 .lx-card-img img{object-fit:cover;transition:transform .6s}
 .lx-card:hover .lx-card-img img{transform:scale(1.04)}
-.lx-card-img .lx-icon{position:absolute;left:14px;bottom:14px;z-index:1;box-shadow:0 6px 18px #0000004d}
+.lx-card-img .lx-icon{position:absolute;left:14px;bottom:14px;z-index:1;background:var(--lx-bg);color:var(--lx-ink);box-shadow:0 6px 18px #0000004d}
 .lx-card-img small{position:absolute;right:14px;top:14px;z-index:1;padding:5px 10px;border-radius:999px;background:#121210b3;backdrop-filter:blur(6px);color:var(--lx-bg);font-size:11px;font-weight:600;letter-spacing:1.4px}
 .lx-icon{width:46px;height:46px;border-radius:50%;background:var(--lx-ink);color:var(--lx-bg);display:grid;place-items:center;font-size:19px}
 .lx-card-body{padding:20px 12px 14px}
