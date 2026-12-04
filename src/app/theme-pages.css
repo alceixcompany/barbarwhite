@@ -124,3 +124,5 @@ body{background:var(--lx-bg);color:var(--lx-ink);font-family:var(--font-inter),v
   .value-item p{font-size:10px}
   .service-prices{padding:8px 20px}
 }
+@media(min-width:951px){.light-footer .footer-main{grid-template-columns:1.1fr .7fr .9fr .9fr 1fr;gap:40px}}
+.footer-label{color:var(--lx-accent-light);font-size:11px;letter-spacing:1.8px}
