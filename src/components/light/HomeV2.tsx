@@ -140,9 +140,12 @@ export function LxFinal({ index = '07' }: { index?: string }) {
 
 export function LxBarber() {
   return <article className="lx-barber" aria-labelledby="lx-barber-name">
-    <div className="lx-barber-art">
-      <Image src="/light/asim.webp" alt="Asim, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
-    </div>
+    <figure className="lx-barber-art">
+      <div className="lx-barber-frame">
+        <Image src="/light/asim-engraving.webp" alt="Engraved portrait of Asim, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
+      </div>
+      <figcaption><strong>Asim</strong><em>Sharp lines, easy chair.</em></figcaption>
+    </figure>
     <div className="lx-barber-copy">
       <LxLabel>Meet your barber</LxLabel>
       <h3 id="lx-barber-name">Asim</h3>
