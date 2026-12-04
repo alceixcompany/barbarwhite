@@ -48,6 +48,8 @@ export const localPages: LocalPage[] = [
         'Use the map on this page or tap “Get Directions” to open Google Maps with the address already filled in. If you’re unsure about parking or the wait, call (516) 274-2415 before you leave.' ] },
       { h2: 'Walk-ins welcome — or call ahead', body: [
         'You don’t need an appointment at Light. Walk in whenever it suits you; on busy days a quick call tells you how long the wait is, so you can time your visit around it.' ] },
+      { h2: 'Who comes to Light in Centereach', body: ['Our chair sees a bit of everyone in Centereach: students who want a sharp fade before the weekend, professionals who need a clean, low-maintenance cut that holds up all week, dads bringing their kids in for back-to-school trims, and regulars who have been sitting in the same chair for years.', 'Whatever brings you in, the approach is the same — a few questions first, honest advice about what will suit your hair, and a finish you’re happy to walk out with.'] },
+      { h2: 'Prices you can see before you sit down', body: ['We think you should know what a cut costs before the cape goes on. That’s why our full price list is on this page: $20 haircuts, $20 kids cuts, $15 beard trims and shape-ups, $30 for a haircut and beard together, and $7 add-ons for a hot towel, wax, hair wash or face mask.', 'Prices can change over time, so if you’re planning a bigger visit for the whole family, a quick call to (516) 274-2415 confirms everything.'] },
     ],
     faqs: [
       { q: 'Where is Light Barbershop in Centereach?', a: 'We’re at 2433 Middle Country Road, Centereach, NY 11720 — on NY-25. Tap “Get Directions” for a Google Maps route.' },
@@ -77,6 +79,8 @@ export const localPages: LocalPage[] = [
       { h2: 'Getting here from Selden', body: [
         'Head west on Middle Country Road (NY-25) into Centereach; the shop is at 2433 Middle Country Road. Tap “Get Directions” for a live route from your exact location in Selden.',
         'Coming from the college side of town or a side street? Google Maps will route you onto NY-25 — the address is all you need.' ] },
+      { h2: 'Fades, tapers and classic cuts for Selden', body: ['Most Selden clients ask for one of three things: a skin or low fade that blends cleanly, a taper that keeps more length for a softer look, or a classic scissor cut that grows out well between visits. We’ll help you choose based on your hair type, how much time you spend styling it, and how often you want to come back.', 'If you wear a beard, we’ll blend it into the fade so the whole look connects — the haircut & beard combo is $30.'] },
+      { h2: 'A barber you can come back to', body: ['Consistency matters with a barber. When you return, we remember how we cut it last time and adjust from there, so your fade looks the same week after week instead of changing every visit. That’s what keeps Selden clients making the short trip down NY-25.'] },
     ],
     faqs: [
       { q: 'Is there a barber close to Selden, NY?', a: 'Yes — Light Barbershop is in neighboring Centereach at 2433 Middle Country Road, a short drive west of Selden on NY-25.' },
@@ -104,6 +108,8 @@ export const localPages: LocalPage[] = [
         'Kids cuts — $20' ] },
       { h2: 'Directions from Lake Grove', body: [
         'From Lake Grove, travel east on Middle Country Road (NY-25) into Centereach. If you’re coming down from the north, Nicolls Road connects to NY-25 near the Centereach line. Tap “Get Directions” for turn-by-turn routing.' ] },
+      { h2: 'Cuts that suit Lake Grove routines', body: ['Whether you need a cut that looks sharp in the office, stays tidy through a weekend of sports, or simply grows out without fuss, we’ll match the cut to your routine. Tell us how you style your hair (or don’t) and we’ll keep it practical.', 'Want something new? Bring a photo and we’ll explain what will work with your hair texture and growth pattern.'] },
+      { h2: 'Family-friendly, walk-in friendly', body: ['Lake Grove families often come in together — a cut for dad, a kids cut for the little ones. Kids cuts are $20 and walk-ins are welcome, so you can stop by when the whole family is free.'] },
     ],
     faqs: [
       { q: 'How far is Light Barbershop from Lake Grove?', a: 'We’re a short drive east on Middle Country Road (NY-25), at 2433 Middle Country Road in Centereach.' },
@@ -131,6 +137,8 @@ export const localPages: LocalPage[] = [
         'Hot towel finish — $7' ] },
       { h2: 'Route from Coram', body: [
         'Take Middle Country Road (NY-25) west through Selden into Centereach; the shop is at 2433 Middle Country Road. Use “Get Directions” for a live route and traffic.' ] },
+      { h2: 'Beard work Coram clients ask for', body: ['Beards are a big part of what we do for Coram clients: clean cheek lines, a defined neckline, a blended transition into the sideburns and a moustache that sits right. A beard trim is $15 on its own or part of the $30 haircut & beard combo.', 'Finish with a hot towel ($7) for a softer, more comfortable result.'] },
+      { h2: 'Fades that last between visits', body: ['A good fade should still look intentional two weeks later. We set the blend so it grows out evenly, and we’ll tell you roughly when to come back to keep it crisp — most fades look their best with a touch-up every two to three weeks.'] },
     ],
     faqs: [
       { q: 'Is Light Barbershop close to Coram?', a: 'Yes — we’re west of Coram on Middle Country Road (NY-25) in Centereach, at 2433 Middle Country Road.' },
@@ -158,6 +166,8 @@ export const localPages: LocalPage[] = [
         'Hot towel, wax, hair wash or face mask — $7' ] },
       { h2: 'Getting here from Farmingville', body: [
         'Head north toward Middle Country Road (NY-25) and continue to 2433 Middle Country Road in Centereach. Tap “Get Directions” and Google Maps will pick the quickest local roads from your street.' ] },
+      { h2: 'Quick cuts and unhurried ones', body: ['Some days you need a fast clean-up; other days you want the full treatment with a hot towel. Both are welcome. A shape-up ($15) keeps your edges sharp between full haircuts, while a haircut & beard ($30) with a hot towel ($7) is the classic way to reset.', 'Tell us how much time you have when you sit down and we’ll plan the cut around it.'] },
+      { h2: 'Kids cuts for Farmingville families', body: ['Bringing the kids? We keep kids cuts relaxed and patient, with classic and modern styles for $20. Parents can stay close by and tell us exactly what they want.'] },
     ],
     faqs: [
       { q: 'How do I get to Light Barbershop from Farmingville?', a: 'Drive north to Middle Country Road (NY-25) in Centereach; we’re at 2433 Middle Country Road. “Get Directions” opens a live route.' },
@@ -185,6 +195,8 @@ export const localPages: LocalPage[] = [
         'Hot towel finish — $7' ] },
       { h2: 'Directions from Lake Ronkonkoma', body: [
         'Head north toward Middle Country Road (NY-25) and continue east to 2433 Middle Country Road in Centereach. Portion Road and Nicolls Road are common routes — tap “Get Directions” for the fastest one right now.' ] },
+      { h2: 'Your look, not a template', body: ['No two heads of hair grow the same way. We look at your cowlicks, density and texture before deciding how short to take the sides and how to shape the top, so the cut works with your hair instead of against it.', 'That attention to detail is why clients make the drive from Lake Ronkonkoma rather than settling for the closest chair.'] },
+      { h2: 'Classic shop, modern style', body: ['Light mixes traditional barbering — straight-razor line-ups, hot towels, careful scissor work — with modern cuts like skin fades and textured tops. Ask for either, or let us suggest something that suits you.'] },
     ],
     faqs: [
       { q: 'Is there a good barber near Lake Ronkonkoma?', a: 'Light Barbershop is a short drive away at 2433 Middle Country Road in Centereach, cutting hair since 2005.' },
@@ -212,6 +224,8 @@ export const localPages: LocalPage[] = [
         'Optional hot towel finish ($7)' ] },
       { h2: 'Keeping your fade fresh', body: [
         'Skin fades grow out fastest at the bottom. Most clients come back every two to three weeks to keep the blend clean; a shape-up ($15) between cuts keeps the edges sharp.' ] },
+      { h2: 'Skin fade vs. taper', body: ['A taper gradually shortens the hair around the ears and neckline but usually stops before reaching skin; a skin fade blends all the way down to the skin for a sharper contrast. Tapers grow out more softly; skin fades look crisper but need more frequent touch-ups.', 'Not sure which you want? Tell us how often you plan to come back and we’ll recommend the one that fits.'] },
+      { h2: 'Styling the top', body: ['The fade is only half the cut. We’ll shape the top to match — short and textured, a classic side part, curls kept full or a longer style pushed back — and show you how to style it at home in a minute or two.'] },
     ],
     faqs: [
       { q: 'How much is a skin fade at Light?', a: 'A skin fade is a $20 haircut. Add a beard for $30 total.' },
@@ -239,6 +253,8 @@ export const localPages: LocalPage[] = [
         'Optional hot towel finish ($7)' ] },
       { h2: 'Haircut & beard combo', body: [
         'Most clients pair a beard trim with a haircut so the fade and beard blend together. The combo is $30.' ] },
+      { h2: 'Common beard shapes', body: ['Shorter boxed beards, fuller rounded beards, longer tapered beards and stubble kept neat with a sharp neckline are all popular. We’ll recommend a shape based on your jawline and how your beard grows, including any patchy areas we can work around.', 'If you’re growing your beard out, regular trims keep it shaped while it fills in.'] },
+      { h2: 'Keeping your beard sharp at home', body: ['Between visits, wash and condition your beard a few times a week, use a little beard oil to keep it soft, and trim only the neckline if it starts to look untidy. We’re happy to show you where your lines should sit so you don’t take off too much.'] },
     ],
     faqs: [
       { q: 'How much is a beard trim in Centereach at Light?', a: 'A beard trim is $15. A haircut & beard combo is $30.' },
@@ -265,6 +281,8 @@ export const localPages: LocalPage[] = [
         'Clean line-ups for picture day' ] },
       { h2: 'Tips for a smooth visit', body: [
         'Bring a photo of the cut you like, and if you can, come at a time of day when your child is rested. Busy afternoon? Call ahead and we’ll tell you the wait.' ] },
+      { h2: 'Kids fades and modern styles', body: ['Older kids often want what they see on their favorite athletes — low fades, textured tops and clean line-ups. We can do those safely and neatly, and we’ll keep it age-appropriate and easy to maintain.', 'For younger kids, we keep things simple and quick so the visit stays fun.'] },
+      { h2: 'Back-to-school and picture day', body: ['Busy times like back-to-school and picture day fill up fast. Walk-ins are always welcome, but on those days a quick call to (516) 274-2415 helps you plan around the wait.'] },
     ],
     faqs: [
       { q: 'How much is a kids haircut?', a: 'Kids cuts are $20.' },
@@ -290,6 +308,8 @@ export const localPages: LocalPage[] = [
         'Hair wash — $7' ] },
       { h2: 'Pair it with a cut or beard trim', body: [
         'A hot towel finish is the perfect end to a haircut ($20), beard trim ($15) or the haircut & beard combo ($30).' ] },
+      { h2: 'What a traditional finish feels like', body: ['After the cut, a hot towel goes on to relax the skin, followed by careful razor work along the line-up and neckline. A face mask can follow for a refreshed, clean feeling — it’s the classic barbershop experience, done without rushing.', 'It’s a favorite before weddings, interviews and big nights out.'] },
+      { h2: 'Good for your skin and your line-up', body: ['Warming the skin before razor work helps reduce irritation and gives a smoother edge. If you’re prone to razor bumps, tell us before we start and we’ll adjust the technique.'] },
     ],
     faqs: [
       { q: 'How much is a hot towel finish?', a: 'A hot towel finish is $7 as an add-on.' },

@@ -105,6 +105,17 @@ export default async function LocalLandingPage({ params }: Props) {
         </aside>
       </div></section>
 
+      <section className="lx-section lx-steps-band"><div className="lx-wrap">
+        <LxLabel>How a visit works</LxLabel>
+        <h2>From the door to the <em>finish.</em></h2>
+        <ol className="lx-steps">
+          <li><strong>Walk in or call</strong><span>No appointment needed. Busy day? Call {business.phone} and we’ll tell you the wait.</span></li>
+          <li><strong>Talk it through</strong><span>Show a photo or tell us how you wear your hair. We’ll suggest what suits your texture and routine.</span></li>
+          <li><strong>The cut</strong><span>Clippers, scissors and razor work at an unhurried pace, with a sharp line-up to finish.</span></li>
+          <li><strong>Leave sharp</strong><span>Quick styling tips so it looks right at home — and a rough idea of when to come back.</span></li>
+        </ol>
+      </div></section>
+
       <section className="lx-section lx-services"><div className="lx-wrap"><LxBarber /></div></section>
 
       <section className="lx-section"><div className="lx-wrap lx-faq-grid">

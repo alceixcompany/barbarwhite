@@ -153,6 +153,13 @@
 .lx-related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .lx-related a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--lx-line);border-radius:999px;background:var(--lx-bg);font-size:14px;font-weight:500}
 .lx-related a:hover{border-color:var(--lx-ink)}
+.lx-steps{list-style:none;counter-reset:step;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lx-steps li{counter-increment:step;background:var(--lx-surface);border:1px solid var(--lx-line);border-radius:22px;padding:24px}
+.lx-steps li::before{content:counter(step,decimal-leading-zero);display:block;font-family:var(--font-display),sans-serif;font-weight:700;font-size:14px;color:var(--lx-accent);margin-bottom:14px}
+.lx-steps strong{display:block;font-family:var(--font-display),sans-serif;font-size:20px;margin-bottom:8px}
+.lx-steps span{font-size:15px;line-height:1.65;color:var(--lx-muted)}
+@media(max-width:900px){.lx-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.lx-steps{grid-template-columns:1fr}}
 .footer-areas nav{display:grid;gap:6px}.footer-areas a{font-size:14px;color:#d9cebd}.footer-areas a:hover{color:#fff}
 @media(max-width:900px){.lx-local-grid,.lx-faq-grid{grid-template-columns:1fr}.lx-local-aside .lx-board{position:static}}
 
