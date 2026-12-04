@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Manrope } from 'next/font/google';
+import { Big_Shoulders_Display, Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
+import './home-v2.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingContact from '@/components/FloatingContact';
@@ -8,6 +9,7 @@ import ReduxProvider from '@/components/ReduxProvider';
 import { SITE_URL, SEO_CONFIG, getBarbershopSchema, pageMetadata } from '@/lib/seo';
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
+const display = Big_Shoulders_Display({ subsets: ['latin'], weight: ['700', '800', '900'], variable: '--font-display', display: 'swap' });
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -40,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en">
-      <body className={`${manrope.variable} ${cormorant.variable}`}>
+      <body className={`${manrope.variable} ${cormorant.variable} ${display.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(barbershopSchema).replace(/</g, '\\u003c') }}

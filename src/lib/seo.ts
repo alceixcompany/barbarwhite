@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { business, treatments } from '@/data/light';
 
-const configuredOrigin = process.env.NEXT_PUBLIC_LIGHT_SITE_URL?.trim();
-// Never assign an unconfirmed business domain to canonical URLs.
+// lightbarbershop.com is the confirmed live domain. Production builds fall back to it when
+// NEXT_PUBLIC_LIGHT_SITE_URL is not set in Vercel; preview and local builds stay non-indexable.
+const PRODUCTION_ORIGIN = 'https://lightbarbershop.com';
+const configuredOrigin = process.env.NEXT_PUBLIC_LIGHT_SITE_URL?.trim()
+  || (process.env.VERCEL_ENV === 'production' ? PRODUCTION_ORIGIN : undefined);
 export const SITE_URL = new URL(configuredOrigin || 'http://localhost:3000').origin;
 export const IS_INDEXABLE = process.env.NODE_ENV === 'production'
   && Boolean(configuredOrigin)
@@ -54,7 +57,9 @@ export const SEO_CONFIG = {
 export function getBarbershopSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'HairSalon',
+    '@type': 'BarberShop',
+    priceRange: '$',
+    foundingDate: '2005',
     '@id': `${SITE_URL}/#barbershop`,
     name: SEO_CONFIG.name,
     alternateName: 'Light Barbershop Centereach',

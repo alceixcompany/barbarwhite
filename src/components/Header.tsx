@@ -28,7 +28,7 @@ export default function Header() {
       <div className="light-nav light-container">
         <Link href="/" aria-label="Light Barbershop home" onClick={() => setOpen(false)}><BrandMark /></Link>
         <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <Link key={item.href} href={item.href} className={pathname === item.href ? 'active' : ''} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}</Link>)}</nav>
-        <a className="light-button nav-book" href={business.phoneHref}>Book your visit <FiArrowUpRight /></a>
+        <div className="nav-cta"><a className="light-button nav-directions" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin /> Directions</a><a className="light-button nav-book" href={business.phoneHref}><FiPhone /> Call now</a></div>
         <button ref={toggle} className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open ? <FiX /> : <FiMenu />}</button>
       </div>
       {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{navigation.map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}<FiArrowUpRight /></Link>)}<a href={business.phoneHref} className="light-button">Call to book <FiPhone /></a></nav>}

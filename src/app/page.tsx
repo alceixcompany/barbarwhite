@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { HomeHero, ValuesStrip, Story, ServiceSection, Experience, Visit, BookingBanner } from '@/components/light/Sections';
+import { LxHero, LxMarquee, LxAbout, LxServices, LxSectionHead, LxTrust, LxVisit, LxFinal } from '@/components/light/HomeV2';
 import HomeGallery from '@/components/HomeGallery';
 import HomeBlog from '@/components/HomeBlog';
 import PreviewNotice from '@/components/light/PreviewNotice';
@@ -8,24 +8,30 @@ import { isContentPreview, previewGallery, previewPosts, type PreviewSearchParam
 import { getPublishedGallery, getPublishedPosts } from '@/lib/publicContent';
 
 export async function generateMetadata({ searchParams }: { searchParams: PreviewSearchParams }): Promise<Metadata> {
-  return pageMetadata({ title: "Light Barbershop | Haircuts & Fades in Centereach, NY", description: "Haircuts, skin fades, beard grooming and traditional shaves in Centereach, NY. Visit Light Barbershop on Middle Country Road. Call (516) 274-2415.", path: "/", preview: await isContentPreview(searchParams) });
+  return pageMetadata({ title: "Light Barbershop | Haircuts & Fades in Centereach, NY", description: "Haircuts, skin fades, beard grooming and traditional shaves in Centereach, NY. $20 haircuts, walk-ins welcome. Visit Light Barbershop on Middle Country Road. Call (516) 274-2415.", path: "/", preview: await isContentPreview(searchParams) });
 }
 
 export default async function Home({ searchParams }: { searchParams: PreviewSearchParams }) {
   const preview = await isContentPreview(searchParams);
   const [gallery, posts] = preview ? [previewGallery, previewPosts] : await Promise.all([getPublishedGallery(), getPublishedPosts()]);
   return (
-    <main id="main">
-      <HomeHero />
+    <main id="main" className="lx-home">
+      <LxHero />
       {preview && <PreviewNotice />}
-      <ValuesStrip />
-      <Story />
-      <ServiceSection />
-      <Experience />
-      <HomeGallery items={gallery} preview={preview} />
-      <HomeBlog posts={posts} preview={preview} />
-      <BookingBanner />
-      <Visit />
+      <LxMarquee />
+      <LxAbout />
+      <LxServices />
+      <div className="lx-slot lx-slot-dark">
+        <LxSectionHead index="03" label="The lookbook" />
+        <HomeGallery items={gallery} preview={preview} />
+      </div>
+      <LxTrust />
+      <div className="lx-slot">
+        <LxSectionHead index="05" label="From the chair" />
+        <HomeBlog posts={posts} preview={preview} />
+      </div>
+      <LxVisit />
+      <LxFinal />
     </main>
   );
 }
