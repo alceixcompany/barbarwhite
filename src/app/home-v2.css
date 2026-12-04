@@ -58,8 +58,8 @@
 
 /* Barber card */
 .lx-barber{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(20px,3vw,36px);background:var(--lx-surface);border:1px solid var(--lx-line);border-radius:28px}
-.lx-barber-art{position:relative;max-width:380px;width:100%;justify-self:center}
-.lx-barber-art img{display:block;width:100%;height:auto}
+.lx-barber-art{position:relative;max-width:380px;width:100%;aspect-ratio:4/5;justify-self:center;border-radius:200px 200px 22px 22px;overflow:hidden;border:3px solid var(--lx-accent);background:var(--lx-ink);box-shadow:0 24px 60px #12121033}
+.lx-barber-art img{object-fit:cover;object-position:50% 30%}
 .lx-barber-copy h3{font-size:clamp(40px,4.6vw,60px);letter-spacing:-1.4px;line-height:1}
 .lx-barber-role{margin:8px 0 0;font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--lx-accent)}
 .lx-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 28px}
