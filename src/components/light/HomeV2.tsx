@@ -67,25 +67,30 @@ export function LxServices() {
       <h2>Services, <em>sharpened.</em></h2>
       <p className="lx-body">Focused, carefully executed grooming — and prices you can see before you sit down.</p>
     </div>
-    <div className="lx-menu">
-      <div className="lx-cards">
-        {treatments.map((item, i) => {
-          const Icon = serviceIcons[i % serviceIcons.length];
-          return <article key={item.id} className="lx-card">
-            <div className="lx-card-top"><span className="lx-icon"><Icon aria-hidden="true" /></span><small>{item.id}</small></div>
+    <div className="lx-cards">
+      {treatments.map((item, i) => {
+        const Icon = serviceIcons[i % serviceIcons.length];
+        return <article key={item.id} className="lx-card">
+          <div className="lx-card-img">
+            <Image src={item.image} alt={item.title} fill sizes="(max-width: 900px) 100vw, 33vw" />
+            <span className="lx-icon"><Icon aria-hidden="true" /></span>
+            <small>{item.id}</small>
+          </div>
+          <div className="lx-card-body">
             <p className="lx-card-cat">{item.category}</p>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <div className="lx-card-img"><Image src={item.image} alt={item.title} fill sizes="(max-width: 900px) 100vw, 30vw" /></div>
-          </article>;
-        })}
-      </div>
-      <div className="lx-board" aria-label="Price list in US dollars">
+          </div>
+        </article>;
+      })}
+    </div>
+    <div className="lx-board lx-board-wide" aria-label="Price list in US dollars">
+      <div className="lx-board-intro">
         <div className="lx-board-head"><h3>Price list</h3><span>USD</span></div>
-        <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
-        <p className="lx-note">Call for current hours &amp; pricing.</p>
-        <a className="lx-btn lx-btn-ink lx-btn-block" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call to book</a>
+        <p className="lx-note">Walk-ins welcome. Call for current hours &amp; pricing.</p>
+        <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call to book</a>
       </div>
+      <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
     </div>
   </div></section>;
 }
