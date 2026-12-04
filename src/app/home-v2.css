@@ -1,15 +1,15 @@
 /* ==========================================================================
    Light Barbershop — homepage v2
    Warm cream ground, espresso ink, barber-red accent, gold details.
-   Big Shoulders Display for headlines, Cormorant italic for emphasis, Manrope body.
+   Oswald for headlines, Cormorant italic for emphasis, Manrope body.
    ========================================================================== */
 :root{--lx-cream:#f3ece3;--lx-cream-2:#e9dfd1;--lx-espresso:#1b1411;--lx-ink:#241b17;--lx-muted:#6c5f56;--lx-line:#d9cdbd;--lx-red:#b5232b;--lx-red-2:#981a21;--lx-gold:#c6a46b}
 .lx-home{background:var(--lx-cream);color:var(--lx-ink)}
 .lx-wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
 .lx-section{padding-block:clamp(72px,9vw,128px)}
-.lx-home h1,.lx-home h2{font-family:var(--font-display),Impact,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.5px;text-wrap:balance;margin:0}
+.lx-home h1,.lx-home h2{font-family:var(--font-display),Impact,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.5px;text-transform:uppercase;text-wrap:balance;margin:0}
 .lx-home h2{font-size:clamp(44px,5.6vw,76px);color:var(--lx-espresso)}
-.lx-home h1 em,.lx-home h2 em{font-family:var(--font-editorial),Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-1px}
+.lx-home h1 em,.lx-home h2 em{font-family:var(--font-editorial),Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-1px;text-transform:none}
 .lx-home h2 em{color:var(--lx-red)}
 .lx-label{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:14px;font-weight:700;color:var(--lx-muted)}
 .lx-label>span{font-family:var(--font-display),sans-serif;font-size:18px;color:var(--lx-red)}
@@ -35,7 +35,7 @@
 .lx-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px;padding-bottom:40px}
 .lx-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:#f3ece31a;border:1px solid #f3ece340;font-size:14px;font-weight:700;margin:0 0 26px;backdrop-filter:blur(6px)}
 .lx-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px #4ade8033}
-.lx-hero h1{font-size:clamp(64px,10.5vw,150px);line-height:.9;color:#fff}
+.lx-hero h1{font-size:clamp(54px,8.6vw,124px);line-height:.95;color:#fff}
 .lx-hero h1 em{display:inline-block;color:#f1d39c;font-size:.86em;margin-top:6px}
 .lx-hero-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:44ch;margin:24px 0 30px;color:#eadfce}
 .lx-hero-badge{position:relative;width:clamp(150px,15vw,200px);aspect-ratio:1;border-radius:50%;background:var(--lx-red);display:grid;place-content:center;text-align:center;color:#fff;box-shadow:0 24px 60px #00000066;margin-bottom:12px}
@@ -50,7 +50,7 @@
 /* Marquee */
 .lx-marquee{background:var(--lx-red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
 .lx-marquee>div{display:inline-flex;animation:lx-marquee 32s linear infinite}
-.lx-marquee span{font-family:var(--font-display),sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px;padding-inline:26px;display:inline-flex;align-items:center;gap:52px}
+.lx-marquee span{font-family:var(--font-display),sans-serif;font-weight:700;font-size:26px;letter-spacing:.5px;padding-inline:26px;display:inline-flex;align-items:center;gap:52px}
 .lx-marquee span::after{content:'';width:9px;height:9px;border-radius:50%;background:#f1d39c;margin-left:26px}
 @keyframes lx-marquee{to{transform:translateX(-50%)}}
 
@@ -87,7 +87,7 @@
 .lx-card:hover{border-color:#f1d39c66;transform:translateY(-2px)}
 .lx-card-img{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden}.lx-card-img img{object-fit:cover}
 .lx-card-copy>span{font-size:13px;font-weight:700;color:var(--lx-gold)}
-.lx-card-copy h3{font-family:var(--font-display),sans-serif;font-weight:800;font-size:30px;line-height:1;margin:6px 0 8px;color:#fff}
+.lx-card-copy h3{font-family:var(--font-display),sans-serif;font-weight:700;font-size:30px;line-height:1;margin:6px 0 8px;color:#fff}
 .lx-card-copy p{font-size:15px;line-height:1.6;color:#cbbfae}
 .lx-card .lx-link{color:#fff;margin-top:12px;font-size:15px;border-color:var(--lx-red)}
 
@@ -97,8 +97,8 @@
 .lx-section-tag{margin-bottom:-6px}
 .lx-slot .light-section{padding-top:0;background:transparent}
 .lx-slot .light-eyebrow{display:none}
-.lx-slot .light-section h2{font-family:var(--font-display),Impact,sans-serif;font-weight:800;letter-spacing:-.5px;color:var(--lx-espresso);font-size:clamp(44px,5.6vw,76px)}
-.lx-slot .light-section h2 em{font-family:var(--font-editorial),Georgia,serif;font-style:italic;color:var(--lx-red)}
+.lx-slot .light-section h2{text-transform:uppercase;line-height:1.02;font-family:var(--font-display),Impact,sans-serif;font-weight:700;letter-spacing:-.5px;color:var(--lx-espresso);font-size:clamp(44px,5.6vw,76px)}
+.lx-slot .light-section h2 em{text-transform:none;font-family:var(--font-editorial),Georgia,serif;font-style:italic;color:var(--lx-red)}
 .lx-slot .section-heading-aside>p{font-size:16px;line-height:1.7}
 .lx-slot .light-text-link{font-size:14px;letter-spacing:.3px}
 

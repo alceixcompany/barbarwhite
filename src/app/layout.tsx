@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Big_Shoulders_Display, Cormorant_Garamond, Manrope } from 'next/font/google';
+import { Cormorant_Garamond, Oswald, Manrope } from 'next/font/google';
 import './globals.css';
 import './home-v2.css';
 import Header from '@/components/Header';
@@ -9,7 +9,7 @@ import ReduxProvider from '@/components/ReduxProvider';
 import { SITE_URL, SEO_CONFIG, getBarbershopSchema, pageMetadata } from '@/lib/seo';
 
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' });
-const display = Big_Shoulders_Display({ subsets: ['latin'], weight: ['700', '800', '900'], variable: '--font-display', display: 'swap' });
+const display = Oswald({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
