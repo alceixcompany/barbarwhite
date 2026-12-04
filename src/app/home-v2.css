@@ -56,6 +56,15 @@
 .lx-stats strong{display:block;font-family:var(--font-display),sans-serif;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.8px}
 .lx-stats span{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--lx-muted)}
 
+/* Barber card */
+.lx-barber{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(20px,3vw,36px);background:var(--lx-surface);border:1px solid var(--lx-line);border-radius:28px}
+.lx-barber-art{position:relative;max-width:380px;width:100%;justify-self:center}
+.lx-barber-art img{display:block;width:100%;height:auto}
+.lx-barber-copy h3{font-size:clamp(40px,4.6vw,60px);letter-spacing:-1.4px;line-height:1}
+.lx-barber-role{margin:8px 0 0;font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--lx-accent)}
+.lx-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 28px}
+.lx-tags li{padding:7px 14px;border:1px solid var(--lx-line);border-radius:999px;font-size:14px;font-weight:500;background:var(--lx-bg)}
+
 /* Services */
 .lx-services{background:var(--lx-surface)}
 .lx-head{max-width:640px;margin-bottom:48px}
@@ -167,7 +176,8 @@
 /* Responsive */
 @media(max-width:1000px){.lx-menu{grid-template-columns:1fr}.lx-board{position:static}}
 @media(max-width:900px){
-  .lx-about-grid,.lx-visit-grid,.lx-trust-grid{grid-template-columns:1fr}
+  .lx-about-grid,.lx-visit-grid,.lx-trust-grid,.lx-barber{grid-template-columns:1fr}
+  .lx-barber-art{max-width:300px}
   .lx-about-media{max-width:520px}
   .lx-cards{grid-template-columns:1fr}
   .lx-card{display:grid;grid-template-columns:minmax(0,1fr) 140px;column-gap:18px}

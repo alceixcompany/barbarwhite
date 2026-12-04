@@ -53,6 +53,22 @@ export function LxAbout() {
       <Link href="/about" className="lx-link">Get to know Light <FiArrowUpRight aria-hidden="true" /></Link>
     </div>
     <div className="lx-about-media"><Image src="/light/our-story-haircut.png" alt="Textured haircut with a clean fade and neatly trimmed beard at Light Barbershop" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+  </div>
+  <div className="lx-wrap">
+    <article className="lx-barber" aria-labelledby="lx-barber-name">
+      <div className="lx-barber-art">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/light/asim-illustration.svg" alt="Illustrated portrait of Asim, the barber at Light Barbershop" width={400} height={500} loading="lazy" />
+      </div>
+      <div className="lx-barber-copy">
+        <LxLabel>Meet your barber</LxLabel>
+        <h3 id="lx-barber-name">Asim</h3>
+        <p className="lx-barber-role">Barber · Light Barbershop</p>
+        <p className="lx-body">The hands behind the chair. Asim takes care of every cut at Light — skin fades, tapers, beard work and classic scissor cuts — with the same attention whether it’s your first visit or your fiftieth.</p>
+        <ul className="lx-tags">{['Skin fades', 'Tapers', 'Beard & line-ups', 'Scissor cuts', 'Kids cuts'].map(tag => <li key={tag}>{tag}</li>)}</ul>
+        <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call &amp; ask for Asim</a>
+      </div>
+    </article>
   </div></section>;
 }
 
