@@ -55,7 +55,7 @@ export function LxAbout() {
     <div className="lx-about-media"><Image src="/light/our-story-haircut.png" alt="Textured haircut with a clean fade and neatly trimmed beard at Light Barbershop" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
   </div>
   <div className="lx-wrap"><LxBarber /></div>
-  </div></section>;
+  </section>;
 }
 
 const serviceIcons = [FiScissors, FiWind, FiDroplet];
