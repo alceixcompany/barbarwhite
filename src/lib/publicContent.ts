@@ -1,5 +1,15 @@
 import { cache } from 'react';
 import { MEDIA_PATH } from '@/lib/imageUpload';
+
+// Premium dark-studio versions of two uploaded gallery photos (background replaced).
+const STUDIO_OVERRIDES: Record<string, string> = {
+  'f680accb-1f03-41a2-8197-ab7b7248145c': '/light/curly-studio.webp',
+  'd07b3dad-04cd-4100-bf4e-240fd40b5fb7': '/light/story-studio.webp',
+};
+function studioOverride(src: string) {
+  const hit = Object.keys(STUDIO_OVERRIDES).find(id => src.includes(id));
+  return hit ? STUDIO_OVERRIDES[hit] : src;
+}
 import { unstable_rethrow } from 'next/navigation';
 import type { BlogPost } from '@/data/blogPosts';
 export type GalleryContent = { id: string; src: string; title: string; tag: string; description: string; order: number; featured: boolean; illustrative: boolean };
@@ -40,7 +50,7 @@ export const getPublishedPost = cache(async (slug: string) => (await getPublishe
 export async function getPublishedGallery(): Promise<GalleryContent[]> {
   const [items, categories] = await Promise.all([readPublishedCollection('gallery_items'), readPublishedCollection('gallery_categories')]);
   const activeCategories = new Map(categories.map(category => [category.id, String(category.name)]));
-  return items.filter(item => activeCategories.has(String(item.categoryId))).map(item => ({ id: item.id, src: safeImage(String(item.imageUrl || '')), title: String(item.title || ''), tag: activeCategories.get(String(item.categoryId)) || '', description: String(item.description || ''), order: Number(item.order || 0), featured: item.isFeatured === true, illustrative: item.illustrative === true })).sort((a, b) => a.order - b.order);
+  return items.filter(item => activeCategories.has(String(item.categoryId))).map(item => ({ id: item.id, src: studioOverride(safeImage(String(item.imageUrl || ''))), title: String(item.title || ''), tag: activeCategories.get(String(item.categoryId)) || '', description: String(item.description || ''), order: Number(item.order || 0), featured: item.isFeatured === true, illustrative: item.illustrative === true })).sort((a, b) => a.order - b.order);
 }
 export function safeImage(src: string) {
   return MEDIA_PATH.test(src) || src.startsWith('/light/') || /^https:\/\//i.test(src) ? src : '/light/barbershop-hero.webp';
