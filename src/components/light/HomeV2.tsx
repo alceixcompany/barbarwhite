@@ -47,7 +47,7 @@ export function LxAbout() {
       <p className="lx-body">Since 2005 we’ve brought traditional barbering together with a fresh eye for modern style. Clean cuts, considered details, and a chair that’s ready when you are.</p>
       <div className="lx-stats">
         <div><strong>2005</strong><span>Serving Centereach</span></div>
-        <div><strong>$20</strong><span>Classic haircut</span></div>
+        <div><strong>$25</strong><span>Classic haircut</span></div>
         <div><strong>Walk-In</strong><span>Friendly · No booking</span></div>
       </div>
       <Link href="/about" className="lx-link">Get to know Light <FiArrowUpRight aria-hidden="true" /></Link>

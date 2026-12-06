@@ -27,7 +27,7 @@ const UPDATED = '2026-12-05';
 export const localPages: LocalPage[] = [
   {
     slug: 'barbershop-centereach-ny', kind: 'area', short: 'Barbershop in Centereach', keyword: 'barbershop centereach ny',
-    title: 'Barbershop in Centereach, NY · $20 Haircuts',
+    title: 'Barbershop in Centereach, NY · $25 Haircuts',
     description: 'Light Barbershop on Middle Country Road in Centereach, NY: skin fades, tapers, beard trims and hot-towel shaves. $25 haircuts, walk-ins welcome.',
     eyebrow: 'Centereach, NY 11720', h1: 'Barbershop in Centereach,', emphasis: 'right on Middle Country Road.',
     lead: 'Looking for a barbershop in Centereach, NY? Light has been cutting hair at 2433 Middle Country Road since 2005 — classic cuts, clean fades and beard work, with $25 haircuts and walk-ins welcome.',
@@ -37,11 +37,11 @@ export const localPages: LocalPage[] = [
         'Light is the kind of barbershop Centereach regulars come back to for years: one chair-side conversation at the start, a cut that suits the way you actually wear your hair, and a clean finish before you head back out onto Middle Country Road.',
         'We keep the menu focused on what a men’s barbershop should do well — haircuts, fades, tapers, beard shaping, line-ups and traditional hot-towel work — and we post our prices so there are no surprises when you sit down.' ] },
       { h2: 'What you can get done at our Centereach shop', body: ['Every service is done by hand, at a pace that leaves room for the details.'], bullets: [
-        'Haircuts — scissor cuts, clipper cuts and classic styles ($20)',
+        'Haircuts — scissor cuts, clipper cuts and classic styles ($25)',
         'Skin fades, low/mid/high fades and tapers',
         'Beard trims and shaping ($15) and sharp shape-ups ($15)',
-        'Haircut & beard combo ($30)',
-        'Kids cuts ($20)',
+        'Haircut & beard combo ($45)',
+        'Kids cuts ($25)',
         'Hot towel, wax, hair wash or face mask add-ons ($7 each)' ] },
       { h2: 'Finding us in Centereach', body: [
         'The shop is at 2433 Middle Country Road (NY-25) in Centereach, NY 11720 — easy to reach from anywhere along the NY-25 corridor and from the side streets that feed into it.',
@@ -53,7 +53,7 @@ export const localPages: LocalPage[] = [
     ],
     faqs: [
       { q: 'Where is Light Barbershop in Centereach?', a: 'We’re at 2433 Middle Country Road, Centereach, NY 11720 — on NY-25. Tap “Get Directions” for a Google Maps route.' },
-      { q: 'How much is a haircut in Centereach at Light?', a: 'Haircuts are $25, kids cuts $25 and a haircut & beard combo is $30. Call to confirm current pricing.' },
+      { q: 'How much is a haircut in Centereach at Light?', a: 'Haircuts are $25, kids cuts $25 and a haircut & beard combo is $45. Call to confirm current pricing.' },
       { q: 'Do I need an appointment?', a: 'No. Walk-ins are always welcome. On busy days, call (516) 274-2415 and we’ll tell you the wait.' },
       { q: 'What are your hours?', a: 'Hours can change with the season, so please call (516) 274-2415 for current opening hours.' },
     ],
@@ -71,27 +71,27 @@ export const localPages: LocalPage[] = [
         'Selden and Centereach share Middle Country Road, so for most of Selden the shop is a straight run west on NY-25 — no highway, no detour. That makes Light an easy stop on the way home, between errands or on a Saturday morning.',
         'Clients from Selden come in for the same reasons our Centereach regulars do: a barber who listens first, consistent fades, honest prices and a relaxed chair.' ] },
       { h2: 'Services for Selden clients', body: ['The full menu is available whether you live around the corner or a few miles east.'], bullets: [
-        'Haircuts and scissor cuts — $20',
+        'Haircuts and scissor cuts — $25',
         'Skin fades, tapers and line-ups',
-        'Beard trim & shaping — $15 · Haircut & beard — $30',
-        'Kids cuts — $20',
+        'Beard trim & shaping — $20 · Haircut & beard — $45',
+        'Kids cuts — $25',
         'Hot towel finish — $7' ] },
       { h2: 'Getting here from Selden', body: [
         'Head west on Middle Country Road (NY-25) into Centereach; the shop is at 2433 Middle Country Road. Tap “Get Directions” for a live route from your exact location in Selden.',
         'Coming from the college side of town or a side street? Google Maps will route you onto NY-25 — the address is all you need.' ] },
-      { h2: 'Fades, tapers and classic cuts for Selden', body: ['Most Selden clients ask for one of three things: a skin or low fade that blends cleanly, a taper that keeps more length for a softer look, or a classic scissor cut that grows out well between visits. We’ll help you choose based on your hair type, how much time you spend styling it, and how often you want to come back.', 'If you wear a beard, we’ll blend it into the fade so the whole look connects — the haircut & beard combo is $30.'] },
+      { h2: 'Fades, tapers and classic cuts for Selden', body: ['Most Selden clients ask for one of three things: a skin or low fade that blends cleanly, a taper that keeps more length for a softer look, or a classic scissor cut that grows out well between visits. We’ll help you choose based on your hair type, how much time you spend styling it, and how often you want to come back.', 'If you wear a beard, we’ll blend it into the fade so the whole look connects — the haircut & beard combo is $45.'] },
       { h2: 'A barber you can come back to', body: ['Consistency matters with a barber. When you return, we remember how we cut it last time and adjust from there, so your fade looks the same week after week instead of changing every visit. That’s what keeps Selden clients making the short trip down NY-25.'] },
     ],
     faqs: [
       { q: 'Is there a barber close to Selden, NY?', a: 'Yes — Light Barbershop is in neighboring Centereach at 2433 Middle Country Road, a short drive west of Selden on NY-25.' },
       { q: 'Can I walk in from Selden without booking?', a: 'Yes. Walk-ins are welcome every day we’re open. Call (516) 274-2415 if you’d like to check the wait first.' },
-      { q: 'How much does a fade cost?', a: 'Haircuts, including fades, are $20. A haircut and beard combo is $30.' },
+      { q: 'How much does a fade cost?', a: 'Haircuts, including fades, are $25. A haircut and beard combo is $45.' },
     ],
     updated: UPDATED,
   },
   {
     slug: 'barber-lake-grove-ny', kind: 'area', short: 'Barber near Lake Grove', keyword: 'barber lake grove ny',
-    title: 'Barber Near Lake Grove, NY · $20 Haircuts',
+    title: 'Barber Near Lake Grove, NY · $25 Haircuts',
     description: 'Barber near Lake Grove, NY: Light Barbershop is east on Middle Country Road in Centereach. Skin fades, tapers, beard trims and kids cuts. Walk-ins welcome.',
     eyebrow: 'Serving Lake Grove, NY 11755', h1: 'A barber near Lake Grove,', emphasis: 'without the mall crowds.',
     lead: 'Lake Grove residents looking for a barber can skip the crowds: Light Barbershop is just east on Middle Country Road in Centereach, with $25 haircuts, sharp fades and beard trims — walk-ins welcome.',
@@ -101,11 +101,11 @@ export const localPages: LocalPage[] = [
         'Lake Grove sits along the same Middle Country Road corridor as Centereach, so reaching Light is simple: head east on NY-25 and look for 2433 Middle Country Road.',
         'It’s an easy add-on to a shopping trip or a weekday errand, and because walk-ins are welcome you can come in when it suits your day.' ] },
       { h2: 'Cuts and grooming for Lake Grove clients', body: ['Everything on the menu is done by hand, with prices posted up front.'], bullets: [
-        'Classic haircuts and scissor work — $20',
+        'Classic haircuts and scissor work — $25',
         'Skin fades, low fades and tapers',
-        'Beard trims, shaping and shape-ups — $15',
-        'Haircut & beard combo — $30',
-        'Kids cuts — $20' ] },
+        'Beard trims and shaping — $20 · Shape-ups — $15',
+        'Haircut & beard combo — $45',
+        'Kids cuts — $25' ] },
       { h2: 'Directions from Lake Grove', body: [
         'From Lake Grove, travel east on Middle Country Road (NY-25) into Centereach. If you’re coming down from the north, Nicolls Road connects to NY-25 near the Centereach line. Tap “Get Directions” for turn-by-turn routing.' ] },
       { h2: 'Cuts that suit Lake Grove routines', body: ['Whether you need a cut that looks sharp in the office, stays tidy through a weekend of sports, or simply grows out without fuss, we’ll match the cut to your routine. Tell us how you style your hair (or don’t) and we’ll keep it practical.', 'Want something new? Bring a photo and we’ll explain what will work with your hair texture and growth pattern.'] },
@@ -130,10 +130,10 @@ export const localPages: LocalPage[] = [
         'Coram, Selden and Centereach are connected by Middle Country Road, so getting to Light from Coram is a simple westbound drive on NY-25. Many clients make it part of their regular routine.',
         'What they come for: a consultation before the clippers come out, fades that blend cleanly, and a finish that still looks sharp a week later.' ] },
       { h2: 'Popular services with Coram clients', body: ['Prices are listed below and on our menu.'], bullets: [
-        'Skin fades and tapers — $20 haircut',
-        'Haircut & beard combo — $30',
+        'Skin fades and tapers — $25 haircut',
+        'Haircut & beard combo — $45',
         'Beard trim & shape-up — $15 each',
-        'Kids cuts — $20',
+        'Kids cuts — $25',
         'Hot towel finish — $7' ] },
       { h2: 'Route from Coram', body: [
         'Take Middle Country Road (NY-25) west through Selden into Centereach; the shop is at 2433 Middle Country Road. Use “Get Directions” for a live route and traffic.' ] },
@@ -149,7 +149,7 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: 'barber-farmingville-ny', kind: 'area', short: 'Barber near Farmingville', keyword: 'barber farmingville ny',
-    title: 'Barber Near Farmingville, NY · $20 Haircuts',
+    title: 'Barber Near Farmingville, NY · $25 Haircuts',
     description: 'Barber near Farmingville, NY: Light Barbershop in Centereach offers skin fades, tapers, beard trims and kids cuts. $25 haircuts, walk-ins welcome.',
     eyebrow: 'Serving Farmingville, NY 11738', h1: 'A barber near Farmingville,', emphasis: 'just north in Centereach.',
     lead: 'For Farmingville residents, Light Barbershop is a quick trip north to Middle Country Road in Centereach — $25 haircuts, clean fades, beard trims and kids cuts, with walk-ins welcome.',
@@ -159,14 +159,14 @@ export const localPages: LocalPage[] = [
         'Farmingville borders Centereach to the south, which puts Light within easy reach for a lunchtime cut, an after-work fade or a Saturday trim with the kids.',
         'We keep it simple: listen first, cut with care, and charge the prices on the board.' ] },
       { h2: 'What Farmingville clients book', body: ['Popular picks from our menu:'], bullets: [
-        'Haircuts and fades — $20',
-        'Kids cuts — $20',
-        'Beard trims and shape-ups — $15',
-        'Haircut & beard — $30',
+        'Haircuts and fades — $25',
+        'Kids cuts — $25',
+        'Beard trims — $20 · Shape-ups — $15',
+        'Haircut & beard — $45',
         'Hot towel, wax, hair wash or face mask — $7' ] },
       { h2: 'Getting here from Farmingville', body: [
         'Head north toward Middle Country Road (NY-25) and continue to 2433 Middle Country Road in Centereach. Tap “Get Directions” and Google Maps will pick the quickest local roads from your street.' ] },
-      { h2: 'Quick cuts and unhurried ones', body: ['Some days you need a fast clean-up; other days you want the full treatment with a hot towel. Both are welcome. A shape-up ($15) keeps your edges sharp between full haircuts, while a haircut & beard ($30) with a hot towel ($7) is the classic way to reset.', 'Tell us how much time you have when you sit down and we’ll plan the cut around it.'] },
+      { h2: 'Quick cuts and unhurried ones', body: ['Some days you need a fast clean-up; other days you want the full treatment with a hot towel. Both are welcome. A shape-up ($15) keeps your edges sharp between full haircuts, while a haircut & beard ($45) with a hot towel ($7) is the classic way to reset.', 'Tell us how much time you have when you sit down and we’ll plan the cut around it.'] },
       { h2: 'Kids cuts for Farmingville families', body: ['Bringing the kids? We keep kids cuts relaxed and patient, with classic and modern styles for $25. Parents can stay close by and tell us exactly what they want.'] },
     ],
     faqs: [
@@ -188,10 +188,10 @@ export const localPages: LocalPage[] = [
         'Light is a short drive from Lake Ronkonkoma, with straightforward local roads leading up to Middle Country Road. Clients often pair a visit with errands along NY-25.',
         'Whether you want the same cut you’ve worn for years or a new fade, we’ll talk it through before we start.' ] },
       { h2: 'Services and prices', body: ['Our full menu, with prices posted up front:'], bullets: [
-        'Haircuts, fades and tapers — $20',
-        'Beard trim & shaping — $15',
-        'Haircut & beard — $30',
-        'Kids cuts — $20',
+        'Haircuts, fades and tapers — $25',
+        'Beard trim & shaping — $20',
+        'Haircut & beard — $45',
+        'Kids cuts — $25',
         'Hot towel finish — $7' ] },
       { h2: 'Directions from Lake Ronkonkoma', body: [
         'Head north toward Middle Country Road (NY-25) and continue east to 2433 Middle Country Road in Centereach. Portion Road and Nicolls Road are common routes — tap “Get Directions” for the fastest one right now.' ] },
@@ -207,10 +207,10 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: 'skin-fade-centereach', kind: 'service', short: 'Skin fades', keyword: 'skin fade centereach',
-    title: 'Skin Fade in Centereach, NY · $20',
+    title: 'Skin Fade in Centereach, NY · $25',
     description: 'Skin fades in Centereach, NY at Light Barbershop: low, mid and high fades blended by hand, sharp line-ups. $25 haircuts, walk-ins welcome.',
     eyebrow: 'Fades · Centereach, NY', h1: 'Skin fades in Centereach,', emphasis: 'blended clean.',
-    lead: 'Want a skin fade in Centereach that blends smoothly from skin to length? At Light Barbershop every fade starts with a quick consultation and ends with a crisp line-up — $20, walk-ins welcome.',
+    lead: 'Want a skin fade in Centereach that blends smoothly from skin to length? At Light Barbershop every fade starts with a quick consultation and ends with a crisp line-up — $25, walk-ins welcome.',
     image: '/light/fade-detail.webp',
     sections: [
       { h2: 'Low, mid or high skin fade — which one suits you?', body: [
@@ -240,7 +240,7 @@ export const localPages: LocalPage[] = [
     title: 'Beard Trim in Centereach, NY · $15',
     description: 'Beard trims in Centereach, NY at Light Barbershop: shaping, line-ups and hot-towel finish. Beard $20, haircut & beard $45. Walk-ins welcome.',
     eyebrow: 'Beards · Centereach, NY', h1: 'Beard trims in Centereach,', emphasis: 'shaped to your face.',
-    lead: 'Get a beard trim in Centereach that’s shaped around your face, not just shortened. Light Barbershop does beard shaping, sharp line-ups and hot-towel finishes — $15, or $30 with a haircut.',
+    lead: 'Get a beard trim in Centereach that’s shaped around your face, not just shortened. Light Barbershop does beard shaping, sharp line-ups and hot-towel finishes — $20, or $45 with a haircut.',
     image: '/light/beard-ritual.webp',
     sections: [
       { h2: 'Beard shaping that fits your face', body: [
@@ -252,12 +252,12 @@ export const localPages: LocalPage[] = [
         'Moustache detail',
         'Optional hot towel finish ($7)' ] },
       { h2: 'Haircut & beard combo', body: [
-        'Most clients pair a beard trim with a haircut so the fade and beard blend together. The combo is $30.' ] },
+        'Most clients pair a beard trim with a haircut so the fade and beard blend together. The combo is $45.' ] },
       { h2: 'Common beard shapes', body: ['Shorter boxed beards, fuller rounded beards, longer tapered beards and stubble kept neat with a sharp neckline are all popular. We’ll recommend a shape based on your jawline and how your beard grows, including any patchy areas we can work around.', 'If you’re growing your beard out, regular trims keep it shaped while it fills in.'] },
       { h2: 'Keeping your beard sharp at home', body: ['Between visits, wash and condition your beard a few times a week, use a little beard oil to keep it soft, and trim only the neckline if it starts to look untidy. We’re happy to show you where your lines should sit so you don’t take off too much.'] },
     ],
     faqs: [
-      { q: 'How much is a beard trim in Centereach at Light?', a: 'A beard trim is $15. A haircut & beard combo is $30.' },
+      { q: 'How much is a beard trim in Centereach at Light?', a: 'A beard trim is $20. A haircut & beard combo is $45.' },
       { q: 'Do you do hot towel beard treatments?', a: 'Yes — add a hot towel finish for $7.' },
       { q: 'How often should I trim my beard?', a: 'Every two to four weeks keeps the shape clean, depending on how fast your beard grows.' },
     ],
@@ -265,10 +265,10 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: 'kids-haircuts-centereach', kind: 'service', short: 'Kids haircuts', keyword: 'kids haircuts centereach',
-    title: 'Kids Haircuts in Centereach, NY · $20',
-    description: 'Kids haircuts in Centereach, NY at Light Barbershop: patient barbers, classic and modern cuts, fades for kids. $20, walk-ins welcome.',
+    title: 'Kids Haircuts in Centereach, NY · $25',
+    description: 'Kids haircuts in Centereach, NY at Light Barbershop: patient barbers, classic and modern cuts, fades for kids. $25, walk-ins welcome.',
     eyebrow: 'Kids cuts · Centereach, NY', h1: 'Kids haircuts in Centereach,', emphasis: 'same care, same chair.',
-    lead: 'Looking for kids haircuts in Centereach? Light Barbershop gives kids the same care as every other client — patient, unhurried and tidy — for $20, with walk-ins welcome.',
+    lead: 'Looking for kids haircuts in Centereach? Light Barbershop gives kids the same care as every other client — patient, unhurried and tidy — for $25, with walk-ins welcome.',
     image: '/light/style-portrait.webp',
     sections: [
       { h2: 'A relaxed first barbershop visit', body: [

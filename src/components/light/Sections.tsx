@@ -9,7 +9,7 @@ export function HomeHero() {
     <div className="hero-shade" />
     <div className="light-container hero-content"><p className="light-eyebrow"><span /> THE ART OF BARBERING · EST. 2005</p>
       <h1>A cut above.<br />A style that’s<br /><em>yours.</em></h1>
-      <p className="hero-price">$20 HAIRCUTS</p>
+      <p className="hero-price">$25 HAIRCUTS</p>
       <p className="hero-description">Classic craftsmanship. Modern confidence.<br />Your neighborhood barbershop in Centereach, NY.</p>
       <p className="hero-walk-ins"><FiCheck aria-hidden="true" /> WALK-ins welcome</p>
       <div className="hero-actions"><a className="light-button" href={business.phoneHref}>Book your visit <FiArrowUpRight /></a><Link className="light-button light-button-outline" href="/services">Explore our services <FiArrowRight /></Link></div>
