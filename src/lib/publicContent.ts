@@ -3,8 +3,8 @@ import { MEDIA_PATH } from '@/lib/imageUpload';
 
 // Premium dark-studio versions of two uploaded gallery photos (background replaced).
 const STUDIO_OVERRIDES: Record<string, string> = {
-  'f680accb-1f03-41a2-8197-ab7b7248145c': '/light/curly-studio.webp',
-  'd07b3dad-04cd-4100-bf4e-240fd40b5fb7': '/light/story-studio.webp',
+  'f680accb-1f03-41a2-8197-ab7b7248145c': '/light/look-curly-fade.webp',
+  'd07b3dad-04cd-4100-bf4e-240fd40b5fb7': '/light/look-textured-beard.webp',
 };
 function studioOverride(src: string) {
   const hit = Object.keys(STUDIO_OVERRIDES).find(id => src.includes(id));

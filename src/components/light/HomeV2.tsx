@@ -52,7 +52,7 @@ export function LxAbout() {
       </div>
       <Link href="/about" className="lx-link">Get to know Light <FiArrowUpRight aria-hidden="true" /></Link>
     </div>
-    <div className="lx-about-media"><Image src="/light/story-studio.webp" alt="Textured haircut with a clean fade and neatly trimmed beard at Light Barbershop" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+    <div className="lx-about-media"><Image src="/light/barber-at-work.webp" alt="Barber finishing a skin fade with clippers at Light Barbershop" fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
   </div>
   <div className="lx-wrap"><LxBarber /></div>
   </section>;
