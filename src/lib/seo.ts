@@ -74,6 +74,8 @@ export function getBarbershopSchema() {
     description: SEO_CONFIG.fullDescription,
     telephone: business.phoneHref.replace('tel:', ''),
     hasMap: SEO_CONFIG.mapsUrl,
+    geo: { '@type': 'GeoCoordinates', latitude: 40.8585726, longitude: -73.0976868 },
+    sameAs: [SEO_CONFIG.mapsUrl],
     address: {
       '@type': 'PostalAddress',
       streetAddress: SEO_CONFIG.address.street,

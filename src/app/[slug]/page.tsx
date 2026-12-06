@@ -138,7 +138,7 @@ export default async function LocalLandingPage({ params }: Props) {
             <ul>{services.map(item => <li key={item.slug}><Link href={`/${item.slug}`}>{item.short} in Centereach <FiArrowUpRight aria-hidden="true" /></Link></li>)}</ul>
           </div>
         </div>
-        <div className="lx-map"><iframe title={`Map: Light Barbershop, ${business.address}, ${business.locality}`} src="https://www.google.com/maps?q=2433+Middle+Country+Road+Centereach+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
+        <div className="lx-map"><iframe title={`Map: Light Barbershop, ${business.address}, ${business.locality}`} src="https://www.google.com/maps?q=LIGHT+BARBERSHOP,+2433+Middle+Country+Rd,+Centereach,+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
       </div></section>
 
       <LxFinal index="" />

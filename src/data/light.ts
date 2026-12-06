@@ -4,7 +4,7 @@ export const business = {
   phoneHref: 'tel:+15162742415',
   address: '2433 Middle Country Road',
   locality: 'Centereach, NY 11720',
-  maps: 'https://www.google.com/maps/search/?api=1&query=2433+Middle+Country+Road+Centereach+NY+11720',
+  maps: 'https://maps.google.com/?cid=11773564154375942385',
 };
 export const navigation = [
   { label: 'Home', href: '/' },

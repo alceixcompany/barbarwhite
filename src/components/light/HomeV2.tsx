@@ -126,7 +126,7 @@ export function LxVisit() {
       </div>
     </div>
     <div className="lx-map">
-      <iframe title="Map: Light Barbershop, 2433 Middle Country Road, Centereach, NY" src="https://www.google.com/maps?q=2433+Middle+Country+Road+Centereach+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      <iframe title="Map: Light Barbershop, 2433 Middle Country Road, Centereach, NY" src="https://www.google.com/maps?q=LIGHT+BARBERSHOP,+2433+Middle+Country+Rd,+Centereach,+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
     </div>
   </div></section>;
 }
