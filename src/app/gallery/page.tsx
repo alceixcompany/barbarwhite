@@ -8,7 +8,7 @@ import PreviewNotice from '@/components/light/PreviewNotice';
 import { getBreadcrumbSchema } from '@/lib/seo';
 
 export async function generateMetadata({ searchParams }: { searchParams: PreviewSearchParams }): Promise<Metadata> {
-  return pageMetadata({ title: "Haircut & Grooming Lookbook", description: "Explore an editorial collection of haircut inspiration, beard grooming and barbering style from Light Barbershop in Centereach, New York.", path: "/gallery", image: "/light/haircut-craft.webp", preview: await isContentPreview(searchParams) });
+  return pageMetadata({ title: "Haircut & Grooming Lookbook", description: "Explore an editorial collection of haircut inspiration, beard grooming and barbering style from Light Barbershop in Centereach, New York.", path: "/gallery", image: "/light/haircut-craft-dark.webp", preview: await isContentPreview(searchParams) });
 }
 
 export default async function GalleryPage({ searchParams }: { searchParams: PreviewSearchParams }) {
@@ -27,7 +27,7 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prev
         title="Style speaks."
         emphasis="Make it yours."
         description="An editorial collection of cuts, craft and atmosphere."
-        image="/light/haircut-craft.webp"
+        image="/light/haircut-craft-dark.webp"
       />
       {preview && <PreviewNotice exitHref="/gallery" />}
       <Lookbook full items={gallery} />

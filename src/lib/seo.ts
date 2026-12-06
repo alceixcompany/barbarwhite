@@ -46,8 +46,8 @@ export const SEO_CONFIG = {
   ],
   images: {
     hero: '/light/barbershop-hero.webp',
-    craft: '/light/haircut-craft.webp',
-    grooming: '/light/grooming-ritual.webp',
+    craft: '/light/haircut-craft-dark.webp',
+    grooming: '/light/grooming-ritual-dark.webp',
     portrait: '/light/style-portrait.webp',
     icon: '/light/icon.png',
   },

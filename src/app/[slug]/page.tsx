@@ -83,7 +83,7 @@ export default async function LocalLandingPage({ params }: Props) {
       <section className="lx-strip" aria-label="Shop at a glance"><div className="lx-wrap lx-strip-grid">
         <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
         <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>Call for current hours</small></a>
-        <div><span>Haircuts</span><strong>From $20</strong><small>Cut &amp; beard $30</small></div>
+        <div><span>Haircuts</span><strong>From $25</strong><small>Cut &amp; beard $45</small></div>
         <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
       </div></section>
 

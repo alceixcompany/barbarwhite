@@ -19,7 +19,7 @@ export function LxHero() {
     <div className="lx-wrap lx-hero-inner">
       <LxLabel>Est. 2005 · Centereach, NY</LxLabel>
       <h1 id="lx-hero-title">A cut above.<br />Clean fades.<br /><em>A style that’s yours.</em></h1>
-      <p className="lx-hero-lead">Skin fades, tapers, beard work and classic cuts — done with care, one chair at a time. Haircuts from $20.</p>
+      <p className="lx-hero-lead">Skin fades, tapers, beard work and classic cuts — done with care, one chair at a time. Haircuts from $25.</p>
       <div className="lx-actions">
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call Now</a>
         <a className="lx-btn lx-btn-outline" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin aria-hidden="true" /> Get Directions</a>
@@ -33,7 +33,7 @@ export function LxStrip() {
   return <section className="lx-strip" aria-label="Shop at a glance"><div className="lx-wrap lx-strip-grid">
     <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
     <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>Call for current hours</small></a>
-    <div><span>Haircuts</span><strong>From $20</strong><small>Kids cuts $20 · Cut &amp; beard $30</small></div>
+    <div><span>Haircuts</span><strong>From $25</strong><small>Kids cuts $25 · Cut &amp; beard $45</small></div>
     <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
   </div></section>;
 }
@@ -147,13 +147,13 @@ export function LxBarber() {
   return <article className="lx-barber" aria-labelledby="lx-barber-name">
     <figure className="lx-barber-art">
       <div className="lx-barber-frame">
-        <Image src="/light/asim-engraving.webp" alt="Engraved portrait of Adam, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
+        <Image src="/light/asim-engraving.webp" alt="Engraved portrait of Adam Light, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
       </div>
-      <figcaption><strong>Adam</strong><em>Sharp lines, easy chair.</em></figcaption>
+      <figcaption><strong>Adam Light</strong><em>Sharp lines, easy chair.</em></figcaption>
     </figure>
     <div className="lx-barber-copy">
       <LxLabel>Meet your barber</LxLabel>
-      <h3 id="lx-barber-name">Adam</h3>
+      <h3 id="lx-barber-name">Adam Light</h3>
       <p className="lx-barber-role">Barber · Light Barbershop</p>
       <p className="lx-body">The hands behind the chair. Adam takes care of every cut at Light — skin fades, tapers, beard work and classic scissor cuts — with the same attention whether it’s your first visit or your fiftieth.</p>
       <ul className="lx-tags">{['Skin fades', 'Tapers', 'Beard & line-ups', 'Scissor cuts', 'Kids cuts'].map(tag => <li key={tag}>{tag}</li>)}</ul>

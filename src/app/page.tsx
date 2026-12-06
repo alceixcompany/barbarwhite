@@ -8,7 +8,7 @@ import { isContentPreview, previewGallery, previewPosts, type PreviewSearchParam
 import { getPublishedGallery, getPublishedPosts } from '@/lib/publicContent';
 
 export async function generateMetadata({ searchParams }: { searchParams: PreviewSearchParams }): Promise<Metadata> {
-  return pageMetadata({ title: "Light Barbershop | Haircuts & Fades in Centereach, NY", description: "Haircuts, skin fades, beard grooming and traditional shaves in Centereach, NY. $20 haircuts, walk-ins welcome. Visit Light Barbershop on Middle Country Road. Call (516) 274-2415.", path: "/", preview: await isContentPreview(searchParams) });
+  return pageMetadata({ title: "Light Barbershop | Haircuts & Fades in Centereach, NY", description: "Haircuts, skin fades, beard grooming and traditional shaves in Centereach, NY. $25 haircuts, walk-ins welcome. Visit Light Barbershop on Middle Country Road. Call (516) 274-2415.", path: "/", preview: await isContentPreview(searchParams) });
 }
 
 export default async function Home({ searchParams }: { searchParams: PreviewSearchParams }) {

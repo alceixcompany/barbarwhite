@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { FiCheckCircle, FiImage, FiUploadCloud } from 'react-icons/fi';
 import { IMAGE_ACCEPT, prepareImage, type PreparedImage } from '@/lib/imageUpload';
 
-const assets = [{ src: '/light/barbershop-hero.webp', title: 'Salon atmosferi' }, { src: '/light/haircut-craft.webp', title: 'Kesim ustalığı' }, { src: '/light/style-portrait.webp', title: 'Modern klasik' }, { src: '/light/grooming-ritual.webp', title: 'Bakım ritüeli' }, { src: '/light/fade-detail.webp', title: 'Fade ayrıntısı' }, { src: '/light/beard-ritual.webp', title: 'Sakal bakımı' }];
+const assets = [{ src: '/light/barbershop-hero.webp', title: 'Salon atmosferi' }, { src: '/light/haircut-craft-dark.webp', title: 'Kesim ustalığı' }, { src: '/light/style-portrait.webp', title: 'Modern klasik' }, { src: '/light/grooming-ritual-dark.webp', title: 'Bakım ritüeli' }, { src: '/light/fade-detail.webp', title: 'Fade ayrıntısı' }, { src: '/light/beard-ritual.webp', title: 'Sakal bakımı' }];
 
 export default function ImagePicker({ value, selected, onSelect, onBusy, disabled = false, label = 'Kapak fotoğrafı' }: {
   value: string;
