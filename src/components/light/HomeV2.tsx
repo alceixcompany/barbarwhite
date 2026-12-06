@@ -147,17 +147,17 @@ export function LxBarber() {
   return <article className="lx-barber" aria-labelledby="lx-barber-name">
     <figure className="lx-barber-art">
       <div className="lx-barber-frame">
-        <Image src="/light/asim-engraving.webp" alt="Engraved portrait of Asim, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
+        <Image src="/light/asim-engraving.webp" alt="Engraved portrait of Adam, the barber at Light Barbershop in Centereach, NY" fill sizes="(max-width: 900px) 80vw, 380px" />
       </div>
-      <figcaption><strong>Asim</strong><em>Sharp lines, easy chair.</em></figcaption>
+      <figcaption><strong>Adam</strong><em>Sharp lines, easy chair.</em></figcaption>
     </figure>
     <div className="lx-barber-copy">
       <LxLabel>Meet your barber</LxLabel>
-      <h3 id="lx-barber-name">Asim</h3>
+      <h3 id="lx-barber-name">Adam</h3>
       <p className="lx-barber-role">Barber · Light Barbershop</p>
-      <p className="lx-body">The hands behind the chair. Asim takes care of every cut at Light — skin fades, tapers, beard work and classic scissor cuts — with the same attention whether it’s your first visit or your fiftieth.</p>
+      <p className="lx-body">The hands behind the chair. Adam takes care of every cut at Light — skin fades, tapers, beard work and classic scissor cuts — with the same attention whether it’s your first visit or your fiftieth.</p>
       <ul className="lx-tags">{['Skin fades', 'Tapers', 'Beard & line-ups', 'Scissor cuts', 'Kids cuts'].map(tag => <li key={tag}>{tag}</li>)}</ul>
-      <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call &amp; ask for Asim</a>
+      <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call &amp; ask for Adam</a>
     </div>
   </article>;
 }
