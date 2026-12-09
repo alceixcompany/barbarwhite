@@ -243,3 +243,10 @@
   .lx-map{min-height:340px}
 }
 @media(prefers-reduced-motion:reduce){.lx-hero-media{animation:none}}
+
+/* Opening hours list + live status (ALCEIX) */
+.lx-hours{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-width:360px}
+.lx-hours li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--lx-line);padding-bottom:6px}
+.lx-hours li span{font-size:15px;color:var(--lx-muted)}
+.lx-hours li span:first-child{font-weight:600}
+.lx-open-status{font-weight:600}
