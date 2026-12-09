@@ -84,6 +84,14 @@ export function getBarbershopSchema() {
       postalCode: SEO_CONFIG.address.postalCode,
       addressCountry: SEO_CONFIG.address.country,
     },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '08:00',
+        closes: '19:00',
+      },
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Light Barbershop Grooming Services',
