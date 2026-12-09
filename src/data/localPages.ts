@@ -55,7 +55,7 @@ export const localPages: LocalPage[] = [
       { q: 'Where is Light Barbershop in Centereach?', a: 'We’re at 2433 Middle Country Road, Centereach, NY 11720 — on NY-25. Tap “Get Directions” for a Google Maps route.' },
       { q: 'How much is a haircut in Centereach at Light?', a: 'Haircuts are $25, kids cuts $25 and a haircut & beard combo is $45. Call to confirm current pricing.' },
       { q: 'Do I need an appointment?', a: 'No. Walk-ins are always welcome. On busy days, call (516) 274-2415 and we’ll tell you the wait.' },
-      { q: 'What are your hours?', a: 'Hours can change with the season, so please call (516) 274-2415 for current opening hours.' },
+      { q: 'What are your hours?', a: 'We’re open 7 days a week, 8:00 AM – 7:00 PM (Eastern Time). Walk-ins are welcome — call (516) 274-2415 if you’d like to check before you come.' },
     ],
     updated: UPDATED,
   },
