@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { FiArrowUpRight, FiMapPin, FiNavigation, FiPhone, FiScissors, FiStar, FiWind, FiDroplet } from 'react-icons/fi';
-import { business, servicePrices, treatments } from '@/data/light';
+import { business, hours, servicePrices, treatments } from '@/data/light';
+import OpenStatus from './OpenStatus';
 
 /* Light Barbershop — homepage (Lodi-style theme: warm beige, ink, olive-gold; Space Grotesk + Inter). */
 
@@ -24,7 +25,7 @@ export function LxHero() {
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call Now</a>
         <a className="lx-btn lx-btn-outline" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin aria-hidden="true" /> Get Directions</a>
       </div>
-      <p className="lx-status"><span className="lx-dot" aria-hidden="true" /> <b>Walk-ins welcome</b><span className="lx-status-sep" aria-hidden="true" />No appointment needed</p>
+      <p className="lx-status"><span className="lx-dot" aria-hidden="true" /> <b>Walk-ins welcome</b><span className="lx-status-sep" aria-hidden="true" />No appointment needed<span className="lx-status-sep" aria-hidden="true" /><OpenStatus /></p>
     </div>
   </section>;
 }
@@ -32,7 +33,7 @@ export function LxHero() {
 export function LxStrip() {
   return <section className="lx-strip" aria-label="Shop at a glance"><div className="lx-wrap lx-strip-grid">
     <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
-    <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>Call for current hours</small></a>
+    <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>{hours.short}</small></a>
     <div><span>Haircuts</span><strong>From $25</strong><small>Kids cuts $25 · Cut &amp; beard $45</small></div>
     <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
   </div></section>;
@@ -87,7 +88,7 @@ export function LxServices() {
     <div className="lx-board lx-board-wide" aria-label="Price list in US dollars">
       <div className="lx-board-intro">
         <div className="lx-board-head"><h3>Price list</h3><span>USD</span></div>
-        <p className="lx-note">Walk-ins welcome. Call for current hours &amp; pricing.</p>
+        <p className="lx-note">Walk-ins welcome · Open 7 days, 8 AM – 7 PM.</p>
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call to book</a>
       </div>
       <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
@@ -117,7 +118,8 @@ export function LxVisit() {
       <h2>Stop in.<br /><em>Walk out sharp.</em></h2>
       <dl className="lx-visit-list">
         <div><dt>Address</dt><dd><strong>{business.address}</strong><span>{business.locality}</span></dd></div>
-        <div><dt>Phone</dt><dd><strong>{business.phone}</strong><span>Call for current hours &amp; pricing</span></dd></div>
+        <div><dt>Phone</dt><dd><strong>{business.phone}</strong><span>Call ahead or just walk in</span></dd></div>
+        <div><dt>Hours</dt><dd><strong>{hours.summary}</strong><ul className="lx-hours">{hours.days.map(day => <li key={day}><span>{day}</span><span>{hours.range}</span></li>)}</ul></dd></div>
         <div><dt>Walk-ins</dt><dd><strong>Welcome — no appointment needed</strong></dd></div>
       </dl>
       <div className="lx-actions">
