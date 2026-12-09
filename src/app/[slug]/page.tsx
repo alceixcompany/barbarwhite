@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FiArrowUpRight, FiMapPin, FiPhone, FiPlus } from 'react-icons/fi';
-import { business, servicePrices } from '@/data/light';
+import { business, hours, servicePrices } from '@/data/light';
 import { getLocalPage, localPages } from '@/data/localPages';
 import { LxBarber, LxFinal, LxLabel } from '@/components/light/HomeV2';
 import { SITE_URL, getBarbershopSchema, getBreadcrumbSchema, pageMetadata } from '@/lib/seo';
@@ -82,7 +82,7 @@ export default async function LocalLandingPage({ params }: Props) {
 
       <section className="lx-strip" aria-label="Shop at a glance"><div className="lx-wrap lx-strip-grid">
         <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
-        <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>Call for current hours</small></a>
+        <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>{hours.short}</small></a>
         <div><span>Haircuts</span><strong>From $25</strong><small>Cut &amp; beard $45</small></div>
         <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
       </div></section>
@@ -99,7 +99,7 @@ export default async function LocalLandingPage({ params }: Props) {
           <div className="lx-board" aria-label="Price list in US dollars">
             <div className="lx-board-head"><h3>Price list</h3><span>USD</span></div>
             <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
-            <p className="lx-note">Call for current hours &amp; pricing.</p>
+            <p className="lx-note">Open 7 days, 8 AM – 7 PM · Walk-ins welcome.</p>
             <a className="lx-btn lx-btn-ink lx-btn-block" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call {business.phone}</a>
           </div>
         </aside>
@@ -129,7 +129,8 @@ export default async function LocalLandingPage({ params }: Props) {
           <h2>Stop in.<br /><em>Walk out sharp.</em></h2>
           <dl className="lx-visit-list">
             <div><dt>Address</dt><dd><strong>{business.address}</strong><span>{business.locality}</span></dd></div>
-            <div><dt>Phone</dt><dd><strong>{business.phone}</strong><span>Call for current hours &amp; pricing</span></dd></div>
+            <div><dt>Phone</dt><dd><strong>{business.phone}</strong><span>Call ahead or just walk in</span></dd></div>
+            <div><dt>Hours</dt><dd><strong>{hours.summary}</strong><span>Monday – Sunday · {hours.range}</span></dd></div>
           </dl>
           <div className="lx-related">
             <p>Also near you</p>
