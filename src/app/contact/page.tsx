@@ -4,7 +4,7 @@ import { PageIntro, Visit } from '@/components/light/Sections';
 import Questions from '@/components/light/Questions';
 import { getBreadcrumbSchema } from '@/lib/seo';
 
-export const metadata: Metadata = pageMetadata({ title: "Visit & Appointments | Centereach, NY", description: "Visit Light Barbershop at 2433 Middle Country Road, Centereach, NY 11720. Call (516) 274-2415 for appointments, pricing and current opening hours.", path: "/contact" });
+export const metadata: Metadata = pageMetadata({ title: "Visit & Appointments | Centereach, NY", description: "Visit Light Barbershop at 2433 Middle Country Road, Centereach, NY 11720. Open 7 days, 8 AM–7 PM. Call (516) 274-2415 for appointments and pricing.", path: "/contact" });
 
 export default function ContactPage() {
   const breadcrumbSchema = getBreadcrumbSchema([{ name: 'Visit Us', path: '/contact' }]);
