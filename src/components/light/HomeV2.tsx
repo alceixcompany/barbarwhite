@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { FiArrowUpRight, FiMapPin, FiNavigation, FiPhone, FiScissors, FiStar, FiWind, FiDroplet } from 'react-icons/fi';
+import { FiArrowUpRight, FiInstagram, FiMapPin, FiNavigation, FiPhone, FiScissors, FiStar, FiWind, FiDroplet } from 'react-icons/fi';
 import { business, hours, servicePrices, treatments } from '@/data/light';
 import OpenStatus from './OpenStatus';
 
@@ -22,6 +22,7 @@ export function LxHero() {
       <h1 id="lx-hero-title">A cut above.<br />Clean fades.<br /><em>A style that’s yours.</em></h1>
       <p className="lx-hero-lead">Skin fades, tapers, beard work and classic cuts — done with care, one chair at a time. Haircuts from $25.</p>
       <div className="lx-actions">
+        <a className="lx-btn lx-btn-ig" href={business.instagram} target="_blank" rel="noopener noreferrer"><FiInstagram aria-hidden="true" /> Message on Instagram</a>
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call Now</a>
         <a className="lx-btn lx-btn-outline" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin aria-hidden="true" /> Get Directions</a>
       </div>
@@ -35,7 +36,7 @@ export function LxStrip() {
     <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
     <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>{hours.short}</small></a>
     <div><span>Haircuts</span><strong>From $25</strong><small>Kids cuts $25 · Cut &amp; beard $45</small></div>
-    <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
+    <a href={business.instagram} target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>{business.instagramHandle}</strong><small>DM us · walk-ins welcome</small></a>
   </div></section>;
 }
 
@@ -118,11 +119,13 @@ export function LxVisit() {
       <h2>Stop in.<br /><em>Walk out sharp.</em></h2>
       <dl className="lx-visit-list">
         <div><dt>Address</dt><dd><strong>{business.address}</strong><span>{business.locality}</span></dd></div>
+        <div><dt>Instagram</dt><dd><strong><a href={business.instagram} target="_blank" rel="noopener noreferrer">{business.instagramHandle}</a></strong><span>Send us a DM anytime</span></dd></div>
         <div><dt>Phone</dt><dd><strong>{business.phone}</strong><span>Call ahead or just walk in</span></dd></div>
         <div><dt>Hours</dt><dd><strong>{hours.summary}</strong><ul className="lx-hours">{hours.days.map(day => <li key={day}><span>{day}</span><span>{hours.range}</span></li>)}</ul></dd></div>
         <div><dt>Walk-ins</dt><dd><strong>Welcome — no appointment needed</strong></dd></div>
       </dl>
       <div className="lx-actions">
+        <a className="lx-btn lx-btn-ig" href={business.instagram} target="_blank" rel="noopener noreferrer"><FiInstagram aria-hidden="true" /> Message on Instagram</a>
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call Now</a>
         <a className="lx-btn lx-btn-outline" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin aria-hidden="true" /> Get Directions</a>
       </div>
@@ -139,6 +142,7 @@ export function LxFinal({ index = '07' }: { index?: string }) {
     <h2>Your chair is <em>waiting.</em></h2>
     <p>Come for the cut, stay for the experience. Walk in anytime or call ahead — we’ll take it from there.</p>
     <div className="lx-actions">
+      <a className="lx-btn lx-btn-ig" href={business.instagram} target="_blank" rel="noopener noreferrer"><FiInstagram aria-hidden="true" /> Message on Instagram</a>
       <a className="lx-btn lx-btn-cream" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call {business.phone}</a>
       <a className="lx-btn lx-btn-outline-light" href={business.maps} target="_blank" rel="noopener noreferrer"><FiNavigation aria-hidden="true" /> Get Directions</a>
     </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FiArrowUpRight, FiMapPin, FiPhone, FiPlus } from 'react-icons/fi';
+import { FiArrowUpRight, FiInstagram, FiMapPin, FiPhone, FiPlus } from 'react-icons/fi';
 import { business, hours, servicePrices } from '@/data/light';
 import { getLocalPage, localPages } from '@/data/localPages';
 import { LxBarber, LxFinal, LxLabel } from '@/components/light/HomeV2';
@@ -73,6 +73,7 @@ export default async function LocalLandingPage({ params }: Props) {
           <h1 id="lx-local-title">{page.h1}<br /><em>{page.emphasis}</em></h1>
           <p className="lx-hero-lead">{page.lead}</p>
           <div className="lx-actions">
+            <a className="lx-btn lx-btn-ig" href={business.instagram} target="_blank" rel="noopener noreferrer"><FiInstagram aria-hidden="true" /> Message on Instagram</a>
             <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call Now</a>
             <a className="lx-btn lx-btn-outline" href={business.maps} target="_blank" rel="noopener noreferrer"><FiMapPin aria-hidden="true" /> Get Directions</a>
           </div>
@@ -84,7 +85,7 @@ export default async function LocalLandingPage({ params }: Props) {
         <a href={business.maps} target="_blank" rel="noopener noreferrer"><span>Address</span><strong>{business.address}</strong><small>{business.locality}</small></a>
         <a href={business.phoneHref}><span>Phone</span><strong>{business.phone}</strong><small>{hours.short}</small></a>
         <div><span>Haircuts</span><strong>From $25</strong><small>Cut &amp; beard $45</small></div>
-        <div><span>Walk-ins</span><strong>Always welcome</strong><small>No booking required</small></div>
+        <a href={business.instagram} target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>{business.instagramHandle}</strong><small>DM us · walk-ins welcome</small></a>
       </div></section>
 
       <section className="lx-section"><div className="lx-wrap lx-local-grid">

@@ -5,6 +5,8 @@ export const business = {
   address: '2433 Middle Country Road',
   locality: 'Centereach, NY 11720',
   maps: 'https://maps.google.com/?cid=11773564154375942385',
+  instagram: 'https://www.instagram.com/light_barbershop75/',
+  instagramHandle: '@light_barbershop75',
 };
 /** Opening hours (Eastern Time). Used on the site and in the BarberShop schema. */
 export const hours = {

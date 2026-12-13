@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiCheck, FiMapPin, FiPhone, FiScissors, FiTarget, FiCoffee } from 'react-icons/fi';
+import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiCheck, FiInstagram, FiMapPin, FiPhone, FiScissors, FiTarget, FiCoffee } from 'react-icons/fi';
 import { business, servicePrices, treatments } from '@/data/light';
 
 export function HomeHero() {
@@ -57,7 +57,7 @@ export function Experience() {
 
 export function Visit({ map = false }: { map?: boolean }) {
   return <section id="visit" className="light-visit light-section"><div className="light-container"><div className="visit-grid"><div><p className="light-eyebrow"><span /> YOUR NEXT GREAT HAIRCUT</p><h2>Find your chair.<br /><em>Find your Light.</em></h2><p className="visit-description">Right here in Centereach.<br />Come for the cut. Stay for the experience.</p><a href={business.phoneHref} className="light-button">Call to book a visit <FiArrowUpRight /></a></div>
-    <div className="visit-details"><a href={business.maps} target="_blank" rel="noopener noreferrer" className="visit-row"><FiMapPin /><div><span>COME FIND US</span><h3>{business.address}<br />{business.locality}</h3><p>Get directions <FiArrowUpRight /></p></div></a><a href={business.phoneHref} className="visit-row"><FiPhone /><div><span>LET’S TALK</span><h3>{business.phone}</h3><p>Open daily 8 AM – 7 PM · Call for appointments & pricing <FiArrowUpRight /></p></div></a></div>
+    <div className="visit-details"><a href={business.maps} target="_blank" rel="noopener noreferrer" className="visit-row"><FiMapPin /><div><span>COME FIND US</span><h3>{business.address}<br />{business.locality}</h3><p>Get directions <FiArrowUpRight /></p></div></a><a href={business.instagram} target="_blank" rel="noopener noreferrer" className="visit-row"><FiInstagram /><div><span>MESSAGE US</span><h3>{business.instagramHandle}</h3><p>DM us on Instagram <FiArrowUpRight /></p></div></a><a href={business.phoneHref} className="visit-row"><FiPhone /><div><span>LET’S TALK</span><h3>{business.phone}</h3><p>Open daily 8 AM – 7 PM · Call for appointments & pricing <FiArrowUpRight /></p></div></a></div>
   </div>{map && <div className="visit-map"><iframe title="Find Light Barbershop at 2433 Middle Country Road, Centereach, NY" src="https://www.google.com/maps?q=LIGHT+BARBERSHOP,+2433+Middle+Country+Rd,+Centereach,+NY+11720&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><a href={business.maps} className="light-button" target="_blank" rel="noopener noreferrer">Open in Google Maps <FiArrowUpRight /></a></div>}
   </div></section>;
 }
