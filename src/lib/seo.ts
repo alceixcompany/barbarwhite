@@ -139,7 +139,9 @@ export function pageMetadata({ title, description, path, image = SEO_CONFIG.imag
   title: string; description: string; path: string; image?: string; preview?: boolean;
   article?: { publishedTime?: string; modifiedTime?: string; author?: string };
 }): Metadata {
-  const fullTitle = title.includes(SEO_CONFIG.name) ? title : `${title} | ${SEO_CONFIG.name}`;
+  // SEO: brand suffix is dropped when the full title would exceed ~65 chars (Google truncates) (ALCEIX)
+  const withBrand = `${title} | ${SEO_CONFIG.name}`;
+  const fullTitle = title.includes(SEO_CONFIG.name) || withBrand.length > 65 ? title : withBrand;
   return {
     title: { absolute: fullTitle }, description,
     alternates: { canonical: path },
