@@ -4,8 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiPlus, FiX } from 'react-icons/fi';
 import type { GalleryContent } from '@/lib/publicContent';
+const LOOK_POSITIONS: Record<string, string> = { 'look-buzz-fade-line': '80% 60%', 'look-curly-mid-fade': 'center 62%' };
 export default function Lookbook({ full = false, items, home = false, preview = false }: { full?: boolean; items: GalleryContent[]; home?: boolean; preview?: boolean }) {
-  const looks = items.map(item => ({ image: item.src, title: item.title, category: item.tag, position: item.src.includes('barbershop-hero') ? '75% center' : 'center', illustrative: item.illustrative }));
+  const looks = items.map(item => ({ image: item.src, title: item.title, category: item.tag, position: LOOK_POSITIONS[item.id] || (item.src.includes('barbershop-hero') ? '75% center' : 'center'), illustrative: item.illustrative }));
   const categories = ['All', ...new Set(looks.map(item => item.category))];
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState<number | null>(null);

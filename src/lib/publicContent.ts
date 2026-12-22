@@ -24,6 +24,15 @@ function unpack(value: Value): unknown {
   if ('mapValue' in value) return Object.fromEntries(Object.entries(value.mapValue?.fields || {}).map(([k, v]) => [k, unpack(v)]));
   return null;
 }
+// Real client cuts supplied by the shop. Shown ahead of the items managed in the admin panel.
+const shopLook = (id: string, title: string, description: string, order: number): GalleryContent => ({ id, src: `/light/${id}.webp`, title, tag: 'Haircuts', description, order, featured: true, illustrative: false });
+const SHOP_LOOKS: GalleryContent[] = [
+  shopLook('look-highlighted-crop-beard', 'Highlighted crop & beard fade', 'Textured, highlighted top with a mid fade blended into the beard.', -5),
+  shopLook('look-curly-mid-fade', 'Curly top, mid fade', 'Defined curls over a smooth mid fade.', -4),
+  shopLook('look-buzz-fade-line', 'Buzz fade with line', 'Short buzz cut with a high fade and a razored line.', -3),
+  shopLook('look-blonde-textured-taper', 'Blonde textured taper', 'Messy blonde-tipped texture with a low taper.', -2),
+  shopLook('look-curls-hard-part', 'Long curls & hard part', 'Longer curls with a carved part and a clean taper.', -1),
+];
 export const readPublishedCollection = cache(async (collection: string): Promise<Array<Record<string, unknown> & { id: string }>> => {
   const project = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
@@ -50,7 +59,8 @@ export const getPublishedPost = cache(async (slug: string) => (await getPublishe
 export async function getPublishedGallery(): Promise<GalleryContent[]> {
   const [items, categories] = await Promise.all([readPublishedCollection('gallery_items'), readPublishedCollection('gallery_categories')]);
   const activeCategories = new Map(categories.map(category => [category.id, String(category.name)]));
-  return items.filter(item => activeCategories.has(String(item.categoryId))).map(item => ({ id: item.id, src: studioOverride(safeImage(String(item.imageUrl || ''))), title: String(item.title || ''), tag: activeCategories.get(String(item.categoryId)) || '', description: String(item.description || ''), order: Number(item.order || 0), featured: item.isFeatured === true, illustrative: item.illustrative === true })).sort((a, b) => a.order - b.order);
+  const managed = items.filter(item => activeCategories.has(String(item.categoryId))).map(item => ({ id: item.id, src: studioOverride(safeImage(String(item.imageUrl || ''))), title: String(item.title || ''), tag: activeCategories.get(String(item.categoryId)) || '', description: String(item.description || ''), order: Number(item.order || 0), featured: item.isFeatured === true, illustrative: item.illustrative === true })).sort((a, b) => a.order - b.order);
+  return [...SHOP_LOOKS, ...managed];
 }
 export function safeImage(src: string) {
   return MEDIA_PATH.test(src) || src.startsWith('/light/') || /^https:\/\//i.test(src) ? src : '/light/barbershop-hero.webp';
