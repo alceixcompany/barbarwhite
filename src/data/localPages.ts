@@ -142,7 +142,7 @@ export const localPages: LocalPage[] = [
     ],
     faqs: [
       { q: 'Is Light Barbershop close to Coram?', a: 'Yes — we’re west of Coram on Middle Country Road (NY-25) in Centereach, at 2433 Middle Country Road.' },
-      { q: 'What does a haircut and beard cost?', a: 'A haircut & beard combo is $45. A haircut alone is $25; a beard trim is $15.' },
+      { q: 'What does a haircut and beard cost?', a: 'A haircut & beard combo is $45. A haircut alone is $25; a beard trim is $20.' },
       { q: 'Can I come in without an appointment?', a: 'Yes, walk-ins are always welcome. Call (516) 274-2415 to check the wait on busy days.' },
     ],
     updated: UPDATED,

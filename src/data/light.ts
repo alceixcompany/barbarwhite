@@ -26,7 +26,8 @@ export const navigation = [
   { label: 'Journal', href: '/blog' },
   { label: 'Visit us', href: '/contact' },
 ];
-export const servicePrices = [
+export const servicePrices: { title: string; price: number; detail?: string }[] = [
+  { title: 'Full service', price: 50, detail: 'Haircut, beard, hot towel shave & eyebrows' },
   { title: 'Haircut & beard', price: 45 },
   { title: 'Haircut', price: 25 },
   { title: 'Skin fade', price: 25 },

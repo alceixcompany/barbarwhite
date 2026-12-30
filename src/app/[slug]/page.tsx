@@ -48,7 +48,7 @@ export default async function LocalLandingPage({ params }: Props) {
       serviceType: page.keyword,
       provider: { '@id': shop['@id'] },
       areaServed: page.kind === 'area' ? page.eyebrow.replace(/^Serving /, '') : 'Centereach, NY',
-      offers: servicePrices.map(item => ({ '@type': 'Offer', name: item.title, price: String(item.price), priceCurrency: 'USD' })),
+      offers: servicePrices.map(item => ({ '@type': 'Offer', name: item.detail ? `${item.title}: ${item.detail}` : item.title, price: String(item.price), priceCurrency: 'USD' })),
     },
     {
       '@context': 'https://schema.org',
@@ -99,7 +99,7 @@ export default async function LocalLandingPage({ params }: Props) {
         <aside className="lx-local-aside">
           <div className="lx-board" aria-label="Price list in US dollars">
             <div className="lx-board-head"><h3>Price list</h3><span>USD</span></div>
-            <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
+            <dl>{servicePrices.map(item => <div key={item.title} className={item.detail ? 'lx-price-full' : undefined}><dt>{item.title}{item.detail && <small>{item.detail}</small>}</dt><dd>${item.price}</dd></div>)}</dl>
             <p className="lx-note">Open 7 days, 8 AM – 7 PM · Walk-ins welcome.</p>
             <a className="lx-btn lx-btn-ink lx-btn-block" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call {business.phone}</a>
           </div>

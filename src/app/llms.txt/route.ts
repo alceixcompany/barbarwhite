@@ -29,7 +29,7 @@ export async function GET() {
     `- Instagram: ${business.instagram}`,
     '',
     '## Prices (USD)',
-    ...servicePrices.map(s => `- ${s.title}: $${s.price}`),
+    ...servicePrices.map(s => `- ${s.title}${s.detail ? ` (${s.detail})` : ''}: $${s.price}`),
     '',
     '## Main pages',
     `- [Home](${url('/')}): ${SEO_CONFIG.shortDescription}`,

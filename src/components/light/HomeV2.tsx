@@ -92,7 +92,7 @@ export function LxServices() {
         <p className="lx-note">Walk-ins welcome · Open 7 days, 8 AM – 7 PM.</p>
         <a className="lx-btn lx-btn-ink" href={business.phoneHref}><FiPhone aria-hidden="true" /> Call to book</a>
       </div>
-      <dl>{servicePrices.map(item => <div key={item.title}><dt>{item.title}</dt><dd>${item.price}</dd></div>)}</dl>
+      <dl>{servicePrices.map(item => <div key={item.title} className={item.detail ? 'lx-price-full' : undefined}><dt>{item.title}{item.detail && <small>{item.detail}</small>}</dt><dd>${item.price}</dd></div>)}</dl>
     </div>
   </div></section>;
 }

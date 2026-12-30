@@ -98,6 +98,8 @@
 .lx-board dl>div{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff14}
 .lx-board dl>div:last-child{border-bottom:0}
 .lx-board dt{font-size:15px;white-space:nowrap}
+.lx-board .lx-price-full{grid-column:1/-1}.lx-board .lx-price-full dt{white-space:normal;font-weight:700}
+.lx-price-full small{display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.4;opacity:.75}
 .lx-board dl>div::after{content:'';order:1;flex:1;border-bottom:1px dotted #ffffff33;transform:translateY(-4px)}
 .lx-board dd{order:2;margin:0;font-family:var(--font-display),sans-serif;font-weight:700;font-size:20px;color:var(--lx-accent-light);white-space:nowrap}
 .lx-note{margin-top:12px;font-size:13px;color:#b6ad9c}
