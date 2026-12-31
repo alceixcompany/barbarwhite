@@ -39,7 +39,7 @@ export const localPages: LocalPage[] = [
       { h2: 'What you can get done at our Centereach shop', body: ['Every service is done by hand, at a pace that leaves room for the details.'], bullets: [
         'Haircuts — scissor cuts, clipper cuts and classic styles ($25)',
         'Skin fades, low/mid/high fades and tapers',
-        'Beard trims and shaping ($15) and sharp shape-ups ($15)',
+        'Beard trims and shaping ($20) and sharp shape-ups ($15)',
         'Haircut & beard combo ($45)',
         'Kids cuts ($25)',
         'Hot towel, wax, hair wash or face mask add-ons ($7 each)' ] },
@@ -132,7 +132,7 @@ export const localPages: LocalPage[] = [
       { h2: 'Popular services with Coram clients', body: ['Prices are listed below and on our menu.'], bullets: [
         'Skin fades and tapers — $25 haircut',
         'Haircut & beard combo — $45',
-        'Beard trim & shape-up — $15 each',
+        'Beard trims — $20 · Shape-ups — $15',
         'Kids cuts — $25',
         'Hot towel finish — $7' ] },
       { h2: 'Route from Coram', body: [
@@ -206,6 +206,92 @@ export const localPages: LocalPage[] = [
     updated: UPDATED,
   },
   {
+    slug: 'barber-stony-brook-ny', kind: 'area', short: 'Barber near Stony Brook', keyword: 'barber stony brook ny',
+    title: 'Barber Near Stony Brook, NY · $25 Haircuts',
+    description: 'Barber near Stony Brook, NY: Light Barbershop in Centereach is straight down Nicolls Road. $25 haircuts and skin fades, open 7 days, walk-ins welcome.',
+    eyebrow: 'Serving Stony Brook, NY 11790', h1: 'A barber near Stony Brook,', emphasis: 'straight down Nicolls Road.',
+    lead: 'Studying, working or living in Stony Brook and need a haircut without booking a week ahead? Light Barbershop is south of campus in Centereach: $25 haircuts and fades, seven days a week, no appointment.',
+    image: '/light/look-curly-mid-fade.webp',
+    sections: [
+      { h2: 'Between classes or after a shift', body: [
+        'We are open 8:00 AM to 7:00 PM every day, Sunday included. That covers an early cut before class, a stop after a hospital shift, or a Sunday reset before the week starts.',
+        'Weekday mornings are usually the easiest time to walk straight into the chair. If your window is tight, call (516) 274-2415 and ask how many people are waiting.' ] },
+      { h2: 'New to Long Island? Bring a photo', body: [
+        'Plenty of people arrive in Stony Brook from another state or another country and have to find a new barber from scratch. Two photos help more than any description: one of the cut you want and one of your hair on a day you liked it.',
+        'Tell us what your last barber did that you did not like, too. It is the fastest way to avoid repeating it.' ] },
+      { h2: 'What it costs', body: ['Prices are posted, so you can plan before you leave.'], bullets: [
+        'Haircut or skin fade — $25',
+        'Shape-up between cuts — $15',
+        'Haircut & beard — $45',
+        'Full service: haircut, beard, hot towel shave and eyebrows — $50' ] },
+      { h2: 'Getting here from Stony Brook', body: [
+        'Take Nicolls Road (County Road 97) south to Middle Country Road (NY-25). The shop is at 2433 Middle Country Road in Centereach. Tap “Get Directions” for the route with live traffic.' ] },
+      { h2: 'Before graduation, interviews and photos', body: ['Get the cut a few days ahead, not the same morning. Hair settles after two or three days and there is time to fix a small detail. For a fade, two days before is a good target; for a longer scissor cut, give it closer to a week.'] },
+    ],
+    faqs: [
+      { q: 'Is there a barber near Stony Brook open on Sunday?', a: 'Yes. Light Barbershop in Centereach is open 7 days a week, 8:00 AM to 7:00 PM.' },
+      { q: 'Do you offer a student discount?', a: 'We keep one posted price list for everyone: haircuts and skin fades are $25.' },
+      { q: 'Can I walk in?', a: 'Yes, no appointment is needed. Call (516) 274-2415 if you want to check the wait first.' },
+    ],
+    updated: '2026-12-31',
+  },
+  {
+    slug: 'barber-port-jefferson-station-ny', kind: 'area', short: 'Barber near Port Jefferson Station', keyword: 'barber port jefferson station',
+    title: 'Barber Near Port Jefferson Station, NY',
+    description: 'Barber near Port Jefferson Station, NY. Light Barbershop in Centereach: scissor cuts, skin fades, beard and hot towel shaves. From $25, open 7 days.',
+    eyebrow: 'Serving Port Jefferson Station, NY 11776', h1: 'A barber near Port Jefferson Station,', emphasis: 'worth the short drive south.',
+    lead: 'Coming from Port Jefferson Station, you want the trip to count. Light Barbershop in Centereach can take care of the haircut, the beard, a hot towel shave and the eyebrows in one visit for $50.',
+    image: '/light/look-textured-beard.webp',
+    sections: [
+      { h2: 'One visit, everything done', body: [
+        'The full service was made for people who would rather come once than three times. It starts with the haircut, moves to the beard, then the hot towel shave, and finishes with a tidy of the eyebrows.',
+        'If you only need part of it, order only that part. A haircut is $25, a beard is $20, and the two together are $45.' ] },
+      { h2: 'Hot towel shaves the traditional way', body: [
+        'Warm towels soften the hair before the blade touches the skin, which makes for a closer and calmer shave. Tell us if your skin is sensitive or if you have had irritation before, and we will adjust the products and the pressure.' ] },
+      { h2: 'Fathers and sons in the same chair', body: [
+        'Kids cuts are $25. Bring them along while you get yours done. If it is a first haircut, mention it when you walk in so nobody feels rushed.' ] },
+      { h2: 'The way from Port Jefferson Station', body: [
+        'Head south on NY-112 toward Coram and turn west on Middle Country Road (NY-25), or take NY-347 to Nicolls Road and come down from there. We are at 2433 Middle Country Road in Centereach. Traffic decides which one is faster, so check the map button on this page.' ] },
+      { h2: 'How often should you make the trip?', body: ['A skin fade looks sharpest for two to three weeks. A scissor cut can go five or six. If the drive matters to you, tell us, and we will leave the shape a little softer so it grows out cleanly between visits.'] },
+    ],
+    faqs: [
+      { q: 'What is included in the $50 full service?', a: 'A haircut, beard, hot towel shave and eyebrows, done in one visit.' },
+      { q: 'Are you open on weekends?', a: 'Yes, every day from 8:00 AM to 7:00 PM.' },
+      { q: 'Where exactly is the shop?', a: '2433 Middle Country Road, Centereach, NY 11720.' },
+    ],
+    updated: '2026-12-31',
+  },
+  {
+    slug: 'barber-smithtown-ny', kind: 'area', short: 'Barber near Smithtown', keyword: 'barber smithtown ny',
+    title: 'Barber Near Smithtown, NY · Cuts & Fades',
+    description: 'Barber near Smithtown, NY: Light Barbershop on Middle Country Road in Centereach. Classic scissor cuts, tapers and beard work since 2005. Cuts from $25.',
+    eyebrow: 'Serving Smithtown, NY 11787', h1: 'A barber near Smithtown,', emphasis: 'east along Route 25.',
+    lead: 'If you drive east from Smithtown for shopping or work, you already pass close to us. Light Barbershop has been on Middle Country Road in Centereach since 2005, with classic cuts and tapers for $25.',
+    image: '/light/haircut-craft.webp',
+    sections: [
+      { h2: 'Classic cuts for office and everyday wear', body: [
+        'Not everybody wants a skin fade. A side part, a tapered neckline or a scissor cut over the ears looks right in a meeting and still looks right a month later.',
+        'We ask what you wear to work, how much time you spend on your hair in the morning and whether you use product. Then we pick a length you can actually live with.' ] },
+      { h2: 'Combine it with your errands', body: [
+        'The stretch of Middle Country Road between Lake Grove and Centereach is one most Smithtown drivers know well. Stop in on the way back; you do not need an appointment.' ] },
+      { h2: 'Route from Smithtown', body: [
+        'Follow Route 25 (Middle Country Road) east through Lake Grove into Centereach and look for number 2433. If Route 347 is moving better, use it as far as Nicolls Road and drop south.' ] },
+      { h2: 'Grey hair, thinning hair, stubborn cowlicks', body: [
+        'Hair changes, and a cut that worked ten years ago may not work today. Shorter sides make thin hair on top look fuller, and a little texture hides a cowlick better than extra length. We will tell you honestly what will help and what will not.' ] },
+      { h2: 'Menu for Smithtown clients', body: ['The same posted prices apply to everyone.'], bullets: [
+        'Haircut — $25',
+        'Beard — $20',
+        'Haircut & beard — $45',
+        'Hot towel, wax, hair wash or face mask — $7 each' ] },
+    ],
+    faqs: [
+      { q: 'How much is a men’s haircut near Smithtown at Light?', a: 'A haircut is $25. Haircut and beard together are $45.' },
+      { q: 'Do you cut longer hair with scissors?', a: 'Yes. Scissor cuts are part of our regular menu.' },
+      { q: 'What are the hours?', a: 'Open 7 days a week, 8:00 AM to 7:00 PM. Call (516) 274-2415 with any questions.' },
+    ],
+    updated: '2026-12-31',
+  },
+  {
     slug: 'skin-fade-centereach', kind: 'service', short: 'Skin fades', keyword: 'skin fade centereach',
     title: 'Skin Fade in Centereach, NY · $25',
     description: 'Skin fades in Centereach, NY at Light Barbershop: low, mid and high fades blended by hand, sharp line-ups. $25 haircuts, walk-ins welcome.',
@@ -237,7 +323,7 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: 'beard-trim-centereach', kind: 'service', short: 'Beard trims', keyword: 'beard trim centereach',
-    title: 'Beard Trim in Centereach, NY · $15',
+    title: 'Beard Trim in Centereach, NY · $20',
     description: 'Beard trims in Centereach, NY at Light Barbershop: shaping, line-ups and hot-towel finish. Beard $20, haircut & beard $45. Walk-ins welcome.',
     eyebrow: 'Beards · Centereach, NY', h1: 'Beard trims in Centereach,', emphasis: 'shaped to your face.',
     lead: 'Get a beard trim in Centereach that’s shaped around your face, not just shortened. Light Barbershop does beard shaping, sharp line-ups and hot-towel finishes — $20, or $45 with a haircut.',
